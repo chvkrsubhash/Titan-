@@ -13,7 +13,7 @@ from backend.limits import BodyLimit
 from backend.throttle import attempts, forget, limit, limit_visitor  # noqa: F401
 from pydantic import BaseModel, Field, field_validator
 from pymongo import MongoClient, ReturnDocument
-from pymongo.errors import DuplicateKeyError, PyMongoError
+from pymongo.errors import ConnectionFailure, DuplicateKeyError, PyMongoError
 
 app = FastAPI(title="Titan Documents", version="0.1.0")
 origins = os.getenv("APP_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(
@@ -48,6 +48,9 @@ def ensure_indexes(database):
     ):
         try:
             database[collection].create_index(keys, **options)
+        except ConnectionFailure:
+            # Not reachable yet. The next request tries again.
+            raise
         except PyMongoError as error:
             logger.warning("Index on %s skipped: %s", collection, error)
 
@@ -63,7 +66,11 @@ def db():
                     serverSelectionTimeoutMS=5000,
                     tz_aware=True,
                 )
-                ensure_indexes(opened[name])
+                try:
+                    ensure_indexes(opened[name])
+                except ConnectionFailure:
+                    opened.close()
+                    raise
                 client = opened
     return client[name]
 

@@ -35,7 +35,8 @@ For separate services, configure the environment shown in [.env.example](.env.ex
 3. Create a Cloudflare Pages project. Set Node.js to 24, build with `npm run build`, and publish `dist`. Set `MONGOMS_DISABLE_POSTINSTALL=1` in hosted build environments that use Atlas. Set the Pages runtime binding `API_ORIGIN` to the backend HTTPS origin. The included Pages Worker proxies API requests and WebSocket upgrades on the frontend origin. [Cloudflare Pages advanced mode](https://developers.cloudflare.com/pages/functions/advanced-mode/)
 4. On the backend, set `COOKIE_SECURE=1` and `APP_ORIGINS` to the exact frontend HTTPS origin. Use separate credentials and databases for development and deployment. Verify sign-in, two-account edits after reload, revocation and both export formats on the deployed URLs.
 5. Create one long random text and set it as `PROXY_SECRET` on both the backend and Cloudflare Pages. Sign-in limits then apply to each visitor. Without it, visitors behind the proxy share one larger limit.
-6. A free Render instance can spin down during inactivity. Confirm capacity and service requirements before storing production documents. [Render free instance behavior](https://render.com/docs/free)
+6. To use Cloudflare Workers in place of Pages, connect the repository with build command `npm run build` and deploy command `npx wrangler deploy`. [wrangler.jsonc](wrangler.jsonc) holds the Worker name and `API_ORIGIN`. Add `PROXY_SECRET` as a secret in the dashboard.
+7. A free Render instance can spin down during inactivity. Confirm capacity and service requirements before storing production documents. [Render free instance behavior](https://render.com/docs/free)
 
 ## API and storage
 
