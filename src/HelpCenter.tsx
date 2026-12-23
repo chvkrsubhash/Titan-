@@ -140,7 +140,7 @@ export function HelpCenter({ close }: { close: () => void }) {
   }, [selectedCat, searchQuery]);
 
   return (
-    <div className="help-center" style={{ width: "100%", maxWidth: "820px", color: "#1f3328" }}>
+    <div className="help-center" style={{ width: "100%", maxWidth: "820px", color: "#192439" }}>
       {/* Header Search Bar */}
       <div style={{ display: "flex", gap: "10px", alignItems: "center", marginBottom: "14px", flexWrap: "wrap" }}>
         <div style={{ flex: 1, minWidth: "220px" }}>
@@ -152,7 +152,7 @@ export function HelpCenter({ close }: { close: () => void }) {
             style={{
               width: "100%",
               padding: "9px 12px",
-              border: "1px solid #bcc9c1",
+              border: "1px solid #b8bfcd",
               borderRadius: "4px",
               fontSize: "14px",
               background: "white",
@@ -171,9 +171,9 @@ export function HelpCenter({ close }: { close: () => void }) {
                 fontSize: "12px",
                 fontWeight: 600,
                 border: "1px solid",
-                borderColor: selectedCat === cat ? "#23654d" : "#ccd7cf",
-                background: selectedCat === cat ? "#23654d" : "white",
-                color: selectedCat === cat ? "white" : "#3d5448",
+                borderColor: selectedCat === cat ? "#1950b7" : "#c9cfda",
+                background: selectedCat === cat ? "#1950b7" : "white",
+                color: selectedCat === cat ? "white" : "#36435b",
                 borderRadius: "16px",
                 cursor: "pointer",
                 whiteSpace: "nowrap",
@@ -192,7 +192,7 @@ export function HelpCenter({ close }: { close: () => void }) {
           gridTemplateColumns: "260px 1fr",
           gap: "18px",
           height: "380px",
-          border: "1px solid #d4ded8",
+          border: "1px solid #d1d7e1",
           borderRadius: "6px",
           overflow: "hidden",
           background: "white",
@@ -201,9 +201,9 @@ export function HelpCenter({ close }: { close: () => void }) {
         {/* Left Topics List */}
         <div
           style={{
-            borderRight: "1px solid #d4ded8",
+            borderRight: "1px solid #d1d7e1",
             overflowY: "auto",
-            background: "#f7f9f8",
+            background: "#f6f8fa",
             padding: "8px",
           }}
         >
@@ -220,19 +220,19 @@ export function HelpCenter({ close }: { close: () => void }) {
                   padding: "10px 12px",
                   marginBottom: "4px",
                   borderRadius: "4px",
-                  border: isSelected ? "1px solid #32755c" : "1px solid transparent",
-                  background: isSelected ? "#e2efe9" : "transparent",
-                  color: isSelected ? "#143e2f" : "#2f463b",
+                  border: isSelected ? "1px solid #1d5cd2" : "1px solid transparent",
+                  background: isSelected ? "#dee5f3" : "transparent",
+                  color: isSelected ? "#123b87" : "#28354d",
                   cursor: "pointer",
                 }}
               >
                 <div style={{ fontWeight: 600, fontSize: "13px" }}>{topic.title}</div>
-                <div style={{ fontSize: "11px", color: "#60776b", marginTop: "2px" }}>{topic.category}</div>
+                <div style={{ fontSize: "11px", color: "#59667e", marginTop: "2px" }}>{topic.category}</div>
               </button>
             );
           })}
           {filteredTopics.length === 0 && (
-            <div style={{ padding: "20px", textAlign: "center", color: "#74867d", fontSize: "13px" }}>
+            <div style={{ padding: "20px", textAlign: "center", color: "#6f798b", fontSize: "13px" }}>
               No help topics match your query.
             </div>
           )}
@@ -240,22 +240,22 @@ export function HelpCenter({ close }: { close: () => void }) {
 
         {/* Right Content Viewer */}
         <div style={{ overflowY: "auto", padding: "18px 24px" }}>
-          <div style={{ fontSize: "11px", fontWeight: 700, color: "#23654d", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+          <div style={{ fontSize: "11px", fontWeight: 700, color: "#1950b7", textTransform: "uppercase", letterSpacing: "0.5px" }}>
             {activeTopic.category}
           </div>
-          <h3 style={{ fontSize: "18px", fontWeight: 700, margin: "6px 0 14px 0", color: "#163124" }}>
+          <h3 style={{ fontSize: "18px", fontWeight: 700, margin: "6px 0 14px 0", color: "#11377d" }}>
             {activeTopic.title}
           </h3>
 
-          <div style={{ fontSize: "13.5px", lineHeight: "1.65", color: "#2d4439", whiteSpace: "pre-line" }}>
+          <div style={{ fontSize: "13.5px", lineHeight: "1.65", color: "#26334b", whiteSpace: "pre-line" }}>
             {activeTopic.content}
           </div>
         </div>
       </div>
 
       {/* Footer */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "14px", borderTop: "1px solid #e0e7e2", paddingTop: "10px" }}>
-        <div style={{ fontSize: "12px", color: "#61776c" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "14px", borderTop: "1px solid #dee2e9", paddingTop: "10px" }}>
+        <div style={{ fontSize: "12px", color: "#5a677e" }}>
           Need more assistance? Check the official repository documentation in README.md.
         </div>
         <button
@@ -263,7 +263,7 @@ export function HelpCenter({ close }: { close: () => void }) {
           onClick={close}
           style={{
             padding: "7px 18px",
-            background: "#246c53",
+            background: "#1a53be",
             color: "white",
             fontWeight: 600,
             borderRadius: "4px",

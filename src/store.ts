@@ -8,6 +8,8 @@ export interface Doc {
   id: string;
   title: string;
   content: JSONContent;
+  /** Card preview. Account lists carry this in place of the content. */
+  excerpt?: string;
   revision: number;
   updated: string;
   created: string;
@@ -102,6 +104,34 @@ export async function localDocs(): Promise<Doc[]> {
 }
 export async function listDocs(account: string): Promise<Doc[]> {
   return account ? api("/documents") : localDocs();
+}
+/** Account lists leave out the content. Load it before opening or changing one. */
+export async function fullDoc(doc: Doc, account: string): Promise<Doc> {
+  return account && !doc.content ? api("/documents/" + doc.id) : doc;
+}
+/** Deletes documents that are already in the trash, with their saved versions. */
+export async function deleteForever(ids: string[], account: string): Promise<void> {
+  if (account) {
+    await (ids.length === 1 ? api("/documents/" + ids[0], "DELETE") : api("/trash", "DELETE"));
+    return;
+  }
+  const db = await database();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(["documents", "history"], "readwrite"),
+      docs = tx.objectStore("documents");
+    for (const id of ids) {
+      const read = docs.get(id);
+      read.onsuccess = () => {
+        if (!read.result?.deleted) return;
+        docs.delete(id);
+        tx.objectStore("history").delete(
+          IDBKeyRange.bound([id, 0], [id, Number.MAX_SAFE_INTEGER]),
+        );
+      };
+    }
+    tx.oncomplete = () => resolve();
+    tx.onabort = tx.onerror = () => reject(tx.error || new Error("Delete interrupted"));
+  });
 }
 export async function persist(doc: Doc, account: string): Promise<Doc> {
   if (account)

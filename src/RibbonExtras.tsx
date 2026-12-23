@@ -16,7 +16,8 @@ type Props = {
   setZoom: (n: number) => void;
 };
 const themes = {
-  Classic: ["Georgia", "#244e40"],
+  Titan: ["Space Grotesk", "#12306e"],
+  Classic: ["Georgia", "#1f3a5f"],
   Modern: ["Arial", "#254d82"],
   Editorial: ["Georgia", "#723c46"],
 } as const;
@@ -62,6 +63,7 @@ export function RibbonExtras({
   ) => (
     <button
       className="tile"
+      title={name}
       key={name}
       onMouseDown={(ev) => ev.preventDefault()}
       onClick={run}
@@ -97,8 +99,12 @@ export function RibbonExtras({
     const paper = e.view.dom.closest<HTMLElement>(".paper");
     if (!paper) return;
     paper.dataset.watermark = settings.watermark || "";
-    paper.style.setProperty("--doc-heading", settings.headingFont || "Georgia");
-    paper.style.setProperty("--doc-accent", settings.accent || "#244e40");
+    const font = settings.headingFont || "Space Grotesk";
+    paper.style.setProperty(
+      "--doc-heading",
+      font === "Space Grotesk" ? '"Space Grotesk Variable"' : font,
+    );
+    paper.style.setProperty("--doc-accent", settings.accent || "#12306e");
     paper.style.setProperty("--doc-spacing", settings.spacing || "10pt");
   }, [e, settings]);
   const say = () => {
@@ -230,7 +236,7 @@ export function RibbonExtras({
       canvas.width = 720;
       canvas.height = 260;
       const ctx = canvas.getContext("2d")!;
-      ctx.fillStyle = settings.accent || "#245843";
+      ctx.fillStyle = settings.accent || "#12306e";
       ctx.font = "24px Arial";
       if (panel === "Chart") {
         const data = input
@@ -318,9 +324,11 @@ export function RibbonExtras({
           {group(
             "Document formatting",
             <>
-              <select
+              <label className="field">
+<span>Document theme</span>
+<select
                 aria-label="Document theme"
-                value={settings.theme || "Classic"}
+                value={settings.theme || "Titan"}
                 onChange={(ev) => {
                   const theme = ev.target.value as keyof typeof themes;
                   settingsChange({
@@ -334,26 +342,32 @@ export function RibbonExtras({
                   <option key={t}>{t}</option>
                 ))}
               </select>
+</label>
               <label>
                 Colors
                 <input
                   type="color"
-                  value={settings.accent || "#244e40"}
+                  value={settings.accent || "#12306e"}
                   onChange={(ev) => settingsChange({ accent: ev.target.value })}
                 />
               </label>
-              <select
+              <label className="field">
+<span>Heading font</span>
+<select
                 aria-label="Heading font"
-                value={settings.headingFont || "Georgia"}
+                value={settings.headingFont || "Space Grotesk"}
                 onChange={(ev) =>
                   settingsChange({ headingFont: ev.target.value })
                 }
               >
-                {["Georgia", "Arial", "Verdana", "Times New Roman"].map((x) => (
+                {["Space Grotesk", "Georgia", "Arial", "Verdana", "Times New Roman"].map((x) => (
                   <option key={x}>{x}</option>
                 ))}
               </select>
-              <select
+</label>
+              <label className="field">
+<span>Paragraph spacing</span>
+<select
                 aria-label="Paragraph spacing"
                 value={settings.spacing || "10pt"}
                 onChange={(ev) => settingsChange({ spacing: ev.target.value })}
@@ -362,6 +376,7 @@ export function RibbonExtras({
                   <option key={x}>{x}</option>
                 ))}
               </select>
+</label>
               {tile("Set as default", I.Save, () => {
                 localStorage.setItem(
                   "titan.design",
@@ -401,7 +416,9 @@ export function RibbonExtras({
               {tile("Recipients", I.Users)}
               {rows.length > 0 && (
                 <>
-                  <select
+                  <label className="field">
+<span>Merge field</span>
+<select
                     aria-label="Merge field"
                     value={field}
                     onChange={(ev) => setField(ev.target.value)}
@@ -410,6 +427,7 @@ export function RibbonExtras({
                       <option key={k}>{k}</option>
                     ))}
                   </select>
+</label>
                   {tile("Insert field", I.Braces, () =>
                     insert({ type: "text", text: "{{" + field + "}}" }),
                   )}
@@ -448,7 +466,9 @@ export function RibbonExtras({
         group(
           "Reading and windows",
           <>
-            <select
+            <label className="field">
+<span>Workspace view</span>
+<select
               aria-label="Workspace view"
               value={view}
               onChange={(ev) => setView(ev.target.value)}
@@ -457,9 +477,10 @@ export function RibbonExtras({
                 <option key={n}>{n}</option>
               ))}
             </select>
+</label>
             {actions([
               ["Focus", I.Scan, () => setFocus(true)],
-              ["Switch modes", I.Moon, () => setDark(!dark)],
+              ["Dark mode", I.Moon, () => setDark(!dark)],
               ["Gridlines", I.Grid, () => showGrid(!grid)],
               ["100%", I.ZoomIn, () => setZoom(100)],
               [
@@ -521,7 +542,9 @@ export function RibbonExtras({
           <>
             {tile("Read aloud / stop", I.Volume2, say)}
             {tile("Accessibility", I.Accessibility)}
-            <select
+            <label className="field">
+<span>Proofing language</span>
+<select
               aria-label="Proofing language"
               value={settings.language || "en"}
               onChange={(ev) => settingsChange({ language: ev.target.value })}
@@ -538,6 +561,7 @@ export function RibbonExtras({
                 </option>
               ))}
             </select>
+</label>
           </>,
         )
       ) : tab === "Help" ? (

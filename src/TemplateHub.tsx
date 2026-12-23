@@ -115,7 +115,7 @@ export function TemplateHub({ editor, close, notify }: TemplateHubProps) {
   };
 
   return (
-    <div className="template-hub-dialog" style={{ width: "100%", maxWidth: "780px", color: "#1f3328" }}>
+    <div className="template-hub-dialog" style={{ width: "100%", maxWidth: "780px", color: "#192439" }}>
       {/* Category Pills */}
       <div style={{ display: "flex", gap: "6px", marginBottom: "14px", flexWrap: "wrap" }}>
         {categories.map((cat) => (
@@ -128,9 +128,9 @@ export function TemplateHub({ editor, close, notify }: TemplateHubProps) {
               fontSize: "12px",
               fontWeight: 600,
               border: "1px solid",
-              borderColor: selectedCat === cat ? "#246c53" : "#cad7ce",
-              background: selectedCat === cat ? "#246c53" : "white",
-              color: selectedCat === cat ? "white" : "#3b5447",
+              borderColor: selectedCat === cat ? "#1a53be" : "#c6cddb",
+              background: selectedCat === cat ? "#1a53be" : "white",
+              color: selectedCat === cat ? "white" : "#34425b",
               borderRadius: "16px",
               cursor: "pointer",
             }}
@@ -147,14 +147,14 @@ export function TemplateHub({ editor, close, notify }: TemplateHubProps) {
           gridTemplateColumns: "280px 1fr",
           gap: "18px",
           height: "360px",
-          border: "1px solid #d4ded8",
+          border: "1px solid #d1d7e1",
           borderRadius: "6px",
           overflow: "hidden",
           background: "white",
         }}
       >
         {/* Left Template List */}
-        <div style={{ borderRight: "1px solid #d4ded8", overflowY: "auto", background: "#f7f9f8", padding: "8px" }}>
+        <div style={{ borderRight: "1px solid #d1d7e1", overflowY: "auto", background: "#f6f8fa", padding: "8px" }}>
           {filtered.map((t) => {
             const isCur = selectedTemplate.id === t.id;
             return (
@@ -168,15 +168,15 @@ export function TemplateHub({ editor, close, notify }: TemplateHubProps) {
                   padding: "10px 12px",
                   marginBottom: "4px",
                   borderRadius: "4px",
-                  border: isCur ? "1px solid #246c53" : "1px solid transparent",
-                  background: isCur ? "#e2efe9" : "transparent",
+                  border: isCur ? "1px solid #1a53be" : "1px solid transparent",
+                  background: isCur ? "#dee5f3" : "transparent",
                   cursor: "pointer",
                 }}
               >
-                <div style={{ fontWeight: 600, fontSize: "13px", color: isCur ? "#154233" : "#243c31" }}>
+                <div style={{ fontWeight: 600, fontSize: "13px", color: isCur ? "#133d8b" : "#1d2a43" }}>
                   {t.title}
                 </div>
-                <div style={{ fontSize: "11px", color: "#61776c", marginTop: "2px" }}>
+                <div style={{ fontSize: "11px", color: "#5a677e", marginTop: "2px" }}>
                   {t.category}
                 </div>
               </button>
@@ -186,27 +186,27 @@ export function TemplateHub({ editor, close, notify }: TemplateHubProps) {
 
         {/* Right Preview Card */}
         <div style={{ padding: "18px 22px", overflowY: "auto", display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: "11px", fontWeight: 700, color: "#246c53", textTransform: "uppercase" }}>
+          <div style={{ fontSize: "11px", fontWeight: 700, color: "#1a53be", textTransform: "uppercase" }}>
             {selectedTemplate.category} Template
           </div>
-          <h3 style={{ fontSize: "18px", fontWeight: 700, margin: "6px 0 10px 0", color: "#163124" }}>
+          <h3 style={{ fontSize: "18px", fontWeight: 700, margin: "6px 0 10px 0", color: "#11377d" }}>
             {selectedTemplate.title}
           </h3>
-          <p style={{ fontSize: "13px", color: "#546a5d", margin: "0 0 14px 0" }}>
+          <p style={{ fontSize: "13px", color: "#4d5a71", margin: "0 0 14px 0" }}>
             {selectedTemplate.desc}
           </p>
 
           <div
             style={{
               flex: 1,
-              background: "#fafcfb",
-              border: "1px solid #d4ded8",
+              background: "#f9fbfd",
+              border: "1px solid #d1d7e1",
               borderRadius: "4px",
               padding: "12px",
               fontFamily: "monospace",
               fontSize: "12px",
               whiteSpace: "pre-line",
-              color: "#384f43",
+              color: "#313e56",
               overflowY: "auto",
             }}
           >
@@ -216,15 +216,15 @@ export function TemplateHub({ editor, close, notify }: TemplateHubProps) {
       </div>
 
       {/* Footer */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "16px", borderTop: "1px solid #d4ded8", paddingTop: "12px" }}>
-        <span style={{ fontSize: "12px", color: "#62796e" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "16px", borderTop: "1px solid #d1d7e1", paddingTop: "12px" }}>
+        <span style={{ fontSize: "12px", color: "#5b6880" }}>
           Loading a template will replace the open document's content.
         </span>
         <div style={{ display: "flex", gap: "10px" }}>
           <button
             type="button"
             onClick={close}
-            style={{ padding: "7px 16px", border: "1px solid #bbc8c0", background: "white", borderRadius: "4px" }}
+            style={{ padding: "7px 16px", border: "1px solid #b7becc", background: "white", borderRadius: "4px" }}
           >
             Cancel
           </button>
@@ -233,7 +233,7 @@ export function TemplateHub({ editor, close, notify }: TemplateHubProps) {
             onClick={handleApplyTemplate}
             style={{
               padding: "7px 20px",
-              background: "#246c53",
+              background: "#1a53be",
               color: "white",
               fontWeight: 600,
               borderRadius: "4px",

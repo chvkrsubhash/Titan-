@@ -91,8 +91,8 @@ export function VariableTokens({ editor, close, notify }: VariableTokensProps) {
   };
 
   return (
-    <div className="variable-tokens-dialog" style={{ width: "100%", maxWidth: "600px", color: "#1f3328" }}>
-      <p style={{ fontSize: "13px", color: "#546a5d", margin: "0 0 14px 0" }}>
+    <div className="variable-tokens-dialog" style={{ width: "100%", maxWidth: "600px", color: "#192439" }}>
+      <p style={{ fontSize: "13px", color: "#4d5a71", margin: "0 0 14px 0" }}>
         Use dynamic variable placeholders (like <code>{"{{Client_Name}}"}</code>) for contract templates, proposals, and invoices. Insert tokens anywhere, then fill values to update all occurrences instantly.
       </p>
 
@@ -102,10 +102,10 @@ export function VariableTokens({ editor, close, notify }: VariableTokensProps) {
           display: "flex",
           gap: "8px",
           alignItems: "center",
-          background: "#f4f7f5",
+          background: "#f3f5f8",
           padding: "10px 12px",
           borderRadius: "6px",
-          border: "1px solid #d5dfd8",
+          border: "1px solid #d2d8e2",
           marginBottom: "16px",
         }}
       >
@@ -114,7 +114,7 @@ export function VariableTokens({ editor, close, notify }: VariableTokensProps) {
           placeholder="New variable name (e.g. PO_Number)"
           value={customKey}
           onChange={(e) => setCustomKey(e.target.value)}
-          style={{ flex: 1, padding: "6px 10px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+          style={{ flex: 1, padding: "6px 10px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
         />
         <button
           type="button"
@@ -127,7 +127,7 @@ export function VariableTokens({ editor, close, notify }: VariableTokensProps) {
           }}
           style={{
             padding: "6px 14px",
-            background: "#246c53",
+            background: "#1a53be",
             color: "white",
             fontWeight: 600,
             borderRadius: "4px",
@@ -143,7 +143,7 @@ export function VariableTokens({ editor, close, notify }: VariableTokensProps) {
       <div style={{ maxHeight: "280px", overflowY: "auto", paddingRight: "4px" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
           <thead>
-            <tr style={{ borderBottom: "2px solid #d4ded8", textAlign: "left", color: "#425a4d" }}>
+            <tr style={{ borderBottom: "2px solid #d1d7e1", textAlign: "left", color: "#3b4861" }}>
               <th style={{ padding: "6px 8px" }}>Placeholder Token</th>
               <th style={{ padding: "6px 8px" }}>Fill Value</th>
               <th style={{ padding: "6px 8px", width: "70px", textAlign: "right" }}>Insert</th>
@@ -153,12 +153,12 @@ export function VariableTokens({ editor, close, notify }: VariableTokensProps) {
             {allKeys.map((key) => {
               const isDetected = detectedVariables.includes(key);
               return (
-                <tr key={key} style={{ borderBottom: "1px solid #e5ebe7" }}>
+                <tr key={key} style={{ borderBottom: "1px solid #e3e7ed" }}>
                   <td style={{ padding: "8px", verticalAlign: "middle" }}>
                     <code
                       style={{
-                        background: isDetected ? "#e0f2e8" : "#f1f4f2",
-                        color: isDetected ? "#1b5a43" : "#3e5246",
+                        background: isDetected ? "#dee6f4" : "#f0f2f5",
+                        color: isDetected ? "#1749a6" : "#384358",
                         padding: "2px 6px",
                         borderRadius: "3px",
                         fontWeight: 600,
@@ -168,7 +168,7 @@ export function VariableTokens({ editor, close, notify }: VariableTokensProps) {
                       {`{{${key}}}`}
                     </code>
                     {isDetected && (
-                      <span style={{ fontSize: "10px", color: "#226a48", marginLeft: "6px", fontWeight: 600 }}>
+                      <span style={{ fontSize: "10px", color: "#1952ba", marginLeft: "6px", fontWeight: 600 }}>
                         (in document)
                       </span>
                     )}
@@ -179,7 +179,7 @@ export function VariableTokens({ editor, close, notify }: VariableTokensProps) {
                       placeholder="Enter value..."
                       value={values[key] || ""}
                       onChange={(e) => setValues({ ...values, [key]: e.target.value })}
-                      style={{ width: "100%", padding: "5px 8px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+                      style={{ width: "100%", padding: "5px 8px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
                     />
                   </td>
                   <td style={{ padding: "8px", textAlign: "right" }}>
@@ -191,7 +191,7 @@ export function VariableTokens({ editor, close, notify }: VariableTokensProps) {
                         padding: "4px 8px",
                         fontSize: "11px",
                         fontWeight: 600,
-                        border: "1px solid #ccd8cf",
+                        border: "1px solid #c8cfdc",
                         background: "white",
                         borderRadius: "3px",
                         cursor: "pointer",
@@ -214,18 +214,18 @@ export function VariableTokens({ editor, close, notify }: VariableTokensProps) {
           justifyContent: "space-between",
           alignItems: "center",
           marginTop: "16px",
-          borderTop: "1px solid #d4ded8",
+          borderTop: "1px solid #d1d7e1",
           paddingTop: "12px",
         }}
       >
-        <span style={{ fontSize: "11px", color: "#61776c" }}>
+        <span style={{ fontSize: "11px", color: "#5a677e" }}>
           {detectedVariables.length} placeholder token(s) currently detected in document.
         </span>
         <div style={{ display: "flex", gap: "8px" }}>
           <button
             type="button"
             onClick={close}
-            style={{ padding: "7px 16px", border: "1px solid #bbc8c0", background: "white", borderRadius: "4px" }}
+            style={{ padding: "7px 16px", border: "1px solid #b7becc", background: "white", borderRadius: "4px" }}
           >
             Close
           </button>
@@ -234,7 +234,7 @@ export function VariableTokens({ editor, close, notify }: VariableTokensProps) {
             onClick={handleApplyValues}
             style={{
               padding: "7px 20px",
-              background: "#246c53",
+              background: "#1a53be",
               color: "white",
               fontWeight: 600,
               borderRadius: "4px",

@@ -192,3 +192,103 @@ def test_pdf_export(service):
     import re
 
     assert len(re.findall(rb"/Type\s*/Page\b", res.content)) == 2
+
+
+def test_history_is_trimmed_and_list_has_no_content(service):
+    database = app.dependency_overrides[db]()
+    register(service, "owner")
+    body = document()
+    body["content"]["content"] = [
+        {"type": "heading", "content": [{"type": "text", "text": "Meeting"}]},
+        {"type": "paragraph", "content": [{"type": "text", "text": "First words"}]},
+    ]
+    saved = service.post("/api/documents", json=body).json()
+    for number in range(70):
+        saved["title"] = f"Save {number}"
+        saved = service.patch("/api/documents/a", json=saved).json()
+    versions = service.get("/api/documents/a/versions").json()
+    assert 20 <= len(versions) <= 50
+    assert versions[0]["title"] == "Save 68"
+    assert database.audit_logs.count_documents({}) == 1
+    row = service.get("/api/documents").json()[0]
+    assert "content" not in row and row["excerpt"] == "First words"
+    assert service.get("/api/documents/a").json()["content"] == body["content"]
+    # Older documents get their preview the first time they are listed.
+    database.documents.update_one({"_id": "a"}, {"$unset": {"excerpt": 1}})
+    assert service.get("/api/documents").json()[0]["excerpt"] == "First words"
+
+
+def test_old_versions_keep_one_for_every_ten_minutes(service):
+    from backend.main import trim_history
+
+    database = app.dependency_overrides[db]()
+    for number in range(200):
+        stamp = f"2026-01-01T{number // 60:02}:{number % 60:02}:00+00:00"
+        database.document_revisions.insert_one(
+            {"_id": str(number), "doc_id": "a", "snapshot": {"revision": number, "updated": stamp}}
+        )
+    trim_history(database, "a")
+    left = sorted(int(r["_id"]) for r in database.document_revisions.find())
+    assert left[-20:] == list(range(180, 200))
+    assert left[:3] == [9, 19, 29] and len(left) == 38
+
+
+def test_trash_and_delete_forever(service):
+    database = app.dependency_overrides[db]()
+    register(service, "owner")
+    saved = service.post("/api/documents", json=document()).json()
+    assert service.delete("/api/documents/a").status_code == 404
+    saved["deleted"] = True
+    assert service.patch("/api/documents/a", json=saved).status_code == 200
+    stranger = TestClient(app, headers={"X-Workspace": "editor"})
+    register(stranger, "stranger")
+    assert stranger.delete("/api/documents/a").status_code == 404
+    assert stranger.delete("/api/trash").json() == {"deleted": 0}
+    assert service.delete("/api/documents/a").json() == {"deleted": 1}
+    assert database.documents.count_documents({}) == 0
+    assert database.document_revisions.count_documents({}) == 0
+
+
+def test_change_password_signs_out_other_devices(service):
+    register(service, "owner")
+    other = TestClient(app, headers={"X-Workspace": "editor"})
+    login = {"email": "owner@example.org", "password": "long-enough-password"}
+    assert other.post("/api/auth/login", json=login).status_code == 200
+    change = {"current": "wrong-password", "new": "a-brand-new-password"}
+    assert service.post("/api/account/password", json=change).status_code == 422
+    change["current"] = login["password"]
+    assert service.post("/api/account/password", json=change).status_code == 200
+    assert service.get("/api/me").status_code == 200
+    assert other.get("/api/me").status_code == 401
+    assert other.post("/api/auth/login", json=login).status_code == 401
+    login["password"] = change["new"]
+    assert other.post("/api/auth/login", json=login).status_code == 200
+
+
+def test_limits_follow_the_visitor(service, monkeypatch):
+    monkeypatch.setenv("PROXY_SECRET", "s3cret")
+    guess = {"email": "x@example.org", "password": "incorrect-password"}
+
+    def attempt(ip, secret="s3cret", email="x@example.org"):
+        return service.post(
+            "/api/auth/login",
+            json={**guess, "email": email},
+            headers={"X-Client-IP": ip, "X-Proxy-Secret": secret},
+        ).status_code
+
+    # One account: ten guesses in all, even from different addresses.
+    assert [attempt(f"1.1.1.{n}") for n in range(11)] == [401] * 10 + [429]
+    # One address: twenty tries, and another visitor is not affected.
+    codes = [attempt("2.2.2.2", email=f"p{n}@example.org") for n in range(21)]
+    assert codes == [401] * 20 + [429]
+    assert attempt("3.3.3.3", email="new@example.org") == 401
+    # A made-up address without the secret is ignored.
+    assert attempt("9.9.9.9", secret="wrong", email="other@example.org") == 401
+
+
+def test_odd_documents_are_refused_politely(service):
+    register(service, "owner")
+    body = document()
+    body["content"]["content"] = [{"type": "heading", "attrs": {"level": "abc"}, "content": []}]
+    assert service.post("/api/export/pdf", json=body).status_code == 422
+    assert service.post("/api/export/docx", json=body).status_code in (200, 422)

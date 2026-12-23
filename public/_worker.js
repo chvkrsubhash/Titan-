@@ -12,6 +12,14 @@ export default {
       return new Response("Invalid API configuration", { status: 503 });
     upstream.pathname = path.pathname;
     upstream.search = path.search;
-    return fetch(new Request(upstream, request), { redirect: "manual" });
+    const forwarded = new Request(upstream, request);
+    // Tells the backend who the visitor is, so limits apply to each person.
+    forwarded.headers.delete("X-Client-IP");
+    forwarded.headers.delete("X-Proxy-Secret");
+    if (env.PROXY_SECRET) {
+      forwarded.headers.set("X-Client-IP", request.headers.get("CF-Connecting-IP") || "");
+      forwarded.headers.set("X-Proxy-Secret", env.PROXY_SECRET);
+    }
+    return fetch(forwarded, { redirect: "manual" });
   },
 };

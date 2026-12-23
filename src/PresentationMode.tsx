@@ -94,8 +94,8 @@ export function PresentationMode({
         position: "fixed",
         inset: 0,
         zIndex: 9999,
-        background: "linear-gradient(135deg, #11231a 0%, #1e3a2d 50%, #0d1b14 100%)",
-        color: "#f0f6f2",
+        background: "linear-gradient(135deg, #0f306d 0%, #133e8c 50%, #0f2f6c 100%)",
+        color: "#eef2f8",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
@@ -108,7 +108,7 @@ export function PresentationMode({
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <div
             style={{
-              background: "#246c53",
+              background: "#1a53be",
               color: "white",
               padding: "4px 10px",
               borderRadius: "4px",
@@ -119,7 +119,7 @@ export function PresentationMode({
           >
             TITAN SLIDES
           </div>
-          <span style={{ fontSize: "14px", color: "#a2c1b2" }}>Instant Presentation Mode</span>
+          <span style={{ fontSize: "14px", color: "#99aaca" }}>Instant Presentation Mode</span>
         </div>
 
         <button
@@ -157,7 +157,7 @@ export function PresentationMode({
           padding: "20px 0",
         }}
       >
-        <div style={{ fontSize: "16px", fontWeight: 700, color: "#54b38d", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "12px" }}>
+        <div style={{ fontSize: "16px", fontWeight: 700, color: "#4671c1", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "12px" }}>
           Slide {currentSlide + 1} of {total}
         </div>
 
@@ -184,7 +184,7 @@ export function PresentationMode({
                 gap: "16px",
                 fontSize: "22px",
                 lineHeight: "1.5",
-                color: "#e2ede6",
+                color: "#dfe5f0",
               }}
             >
               <div
@@ -192,7 +192,7 @@ export function PresentationMode({
                   width: "10px",
                   height: "10px",
                   borderRadius: "50%",
-                  background: "#4ade80",
+                  background: "#5e84ca",
                   marginTop: "12px",
                   flexShrink: 0,
                 }}
@@ -222,14 +222,14 @@ export function PresentationMode({
             style={{
               height: "100%",
               width: `${((currentSlide + 1) / total) * 100}%`,
-              background: "#4ade80",
+              background: "#5e84ca",
               transition: "width 0.2s ease",
             }}
           />
         </div>
 
         {/* Counter */}
-        <div style={{ fontSize: "14px", fontWeight: 600, color: "#cadfd2" }}>
+        <div style={{ fontSize: "14px", fontWeight: 600, color: "#c4cfe5" }}>
           {currentSlide + 1} / {total}
         </div>
 
@@ -261,7 +261,7 @@ export function PresentationMode({
             onClick={nextSlide}
             style={{
               padding: "8px 20px",
-              background: currentSlide === total - 1 ? "rgba(255,255,255,0.05)" : "#246c53",
+              background: currentSlide === total - 1 ? "rgba(255,255,255,0.05)" : "#1a53be",
               color: currentSlide === total - 1 ? "rgba(255,255,255,0.3)" : "white",
               border: "none",
               borderRadius: "6px",

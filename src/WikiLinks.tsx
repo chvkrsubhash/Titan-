@@ -40,9 +40,9 @@ export function WikiLinks({ editor, close, notify }: WikiLinksProps) {
   };
 
   return (
-    <div className="wiki-links-dialog" style={{ width: "100%", maxWidth: "560px", color: "#1f3328" }}>
+    <div className="wiki-links-dialog" style={{ width: "100%", maxWidth: "560px", color: "#192439" }}>
       {/* Tabs */}
-      <div style={{ display: "flex", borderBottom: "2px solid #d4ded8", marginBottom: "16px", gap: "6px" }}>
+      <div style={{ display: "flex", borderBottom: "2px solid #d1d7e1", marginBottom: "16px", gap: "6px" }}>
         <button
           type="button"
           onClick={() => setTab("link")}
@@ -51,9 +51,9 @@ export function WikiLinks({ editor, close, notify }: WikiLinksProps) {
             fontWeight: 600,
             fontSize: "13px",
             border: "none",
-            borderBottom: tab === "link" ? "3px solid #23654d" : "3px solid transparent",
-            background: tab === "link" ? "#f0f5f2" : "transparent",
-            color: tab === "link" ? "#184534" : "#51665a",
+            borderBottom: tab === "link" ? "3px solid #1950b7" : "3px solid transparent",
+            background: tab === "link" ? "#eef1f7" : "transparent",
+            color: tab === "link" ? "#143f91" : "#4b566c",
             borderRadius: "4px 4px 0 0",
             cursor: "pointer",
           }}
@@ -68,9 +68,9 @@ export function WikiLinks({ editor, close, notify }: WikiLinksProps) {
             fontWeight: 600,
             fontSize: "13px",
             border: "none",
-            borderBottom: tab === "scratchpad" ? "3px solid #23654d" : "3px solid transparent",
-            background: tab === "scratchpad" ? "#f0f5f2" : "transparent",
-            color: tab === "scratchpad" ? "#184534" : "#51665a",
+            borderBottom: tab === "scratchpad" ? "3px solid #1950b7" : "3px solid transparent",
+            background: tab === "scratchpad" ? "#eef1f7" : "transparent",
+            color: tab === "scratchpad" ? "#143f91" : "#4b566c",
             borderRadius: "4px 4px 0 0",
             cursor: "pointer",
           }}
@@ -81,7 +81,7 @@ export function WikiLinks({ editor, close, notify }: WikiLinksProps) {
 
       {tab === "link" ? (
         <div>
-          <p style={{ fontSize: "13px", color: "#546a5d", margin: "0 0 12px 0" }}>
+          <p style={{ fontSize: "13px", color: "#4d5a71", margin: "0 0 12px 0" }}>
             Connect your knowledge base. Insert bi-directional wiki links to reference related documents and research notes.
           </p>
 
@@ -93,7 +93,7 @@ export function WikiLinks({ editor, close, notify }: WikiLinksProps) {
                 placeholder="Enter document title (e.g. Project Plan)..."
                 value={linkTarget}
                 onChange={(e) => setLinkTarget(e.target.value)}
-                style={{ flex: 1, padding: "7px 10px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+                style={{ flex: 1, padding: "7px 10px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
               />
               <button
                 type="button"
@@ -102,7 +102,7 @@ export function WikiLinks({ editor, close, notify }: WikiLinksProps) {
                 }}
                 style={{
                   padding: "7px 16px",
-                  background: "#246c53",
+                  background: "#1a53be",
                   color: "white",
                   fontWeight: 600,
                   borderRadius: "4px",
@@ -115,7 +115,7 @@ export function WikiLinks({ editor, close, notify }: WikiLinksProps) {
             </div>
           </label>
 
-          <span style={{ fontSize: "12px", fontWeight: 600, color: "#375043", display: "block", marginBottom: "6px" }}>
+          <span style={{ fontSize: "12px", fontWeight: 600, color: "#303e58", display: "block", marginBottom: "6px" }}>
             Suggested Documents in Workspace:
           </span>
           <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
@@ -127,12 +127,12 @@ export function WikiLinks({ editor, close, notify }: WikiLinksProps) {
                 style={{
                   textAlign: "left",
                   padding: "8px 12px",
-                  border: "1px solid #d4ded8",
-                  background: "#f9fbfa",
+                  border: "1px solid #d1d7e1",
+                  background: "#f8fafc",
                   borderRadius: "4px",
                   cursor: "pointer",
                   fontSize: "13px",
-                  color: "#224132",
+                  color: "#144296",
                 }}
               >
                 📄 <strong>[[{docTitle}]]</strong>
@@ -142,7 +142,7 @@ export function WikiLinks({ editor, close, notify }: WikiLinksProps) {
         </div>
       ) : (
         <div>
-          <p style={{ fontSize: "13px", color: "#546a5d", margin: "0 0 10px 0" }}>
+          <p style={{ fontSize: "13px", color: "#4d5a71", margin: "0 0 10px 0" }}>
             A persistent scratchpad for your thoughts, clipboard snippets, and research quotes. Content persists across tabs and document switches.
           </p>
 
@@ -154,7 +154,7 @@ export function WikiLinks({ editor, close, notify }: WikiLinksProps) {
             style={{
               width: "100%",
               padding: "10px",
-              border: "1px solid #bcc9c1",
+              border: "1px solid #b8bfcd",
               borderRadius: "4px",
               fontFamily: "inherit",
               fontSize: "13.5px",
@@ -169,7 +169,7 @@ export function WikiLinks({ editor, close, notify }: WikiLinksProps) {
               onClick={handleInsertScratchpadContent}
               style={{
                 padding: "7px 18px",
-                background: "#246c53",
+                background: "#1a53be",
                 color: "white",
                 fontWeight: 600,
                 borderRadius: "4px",
@@ -184,11 +184,11 @@ export function WikiLinks({ editor, close, notify }: WikiLinksProps) {
       )}
 
       {/* Footer */}
-      <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "16px", borderTop: "1px solid #d4ded8", paddingTop: "12px" }}>
+      <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "16px", borderTop: "1px solid #d1d7e1", paddingTop: "12px" }}>
         <button
           type="button"
           onClick={close}
-          style={{ padding: "7px 16px", border: "1px solid #bbc8c0", background: "white", borderRadius: "4px" }}
+          style={{ padding: "7px 16px", border: "1px solid #b7becc", background: "white", borderRadius: "4px" }}
         >
           Close
         </button>

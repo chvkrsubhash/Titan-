@@ -149,8 +149,8 @@ export function TableFormula({ editor, close, notify }: TableFormulaProps) {
   };
 
   return (
-    <div className="table-formula-dialog" style={{ width: "100%", maxWidth: "520px", color: "#1f3328" }}>
-      <p style={{ fontSize: "13px", color: "#546a5d", margin: "0 0 16px 0" }}>
+    <div className="table-formula-dialog" style={{ width: "100%", maxWidth: "520px", color: "#192439" }}>
+      <p style={{ fontSize: "13px", color: "#4d5a71", margin: "0 0 16px 0" }}>
         Calculate sums, averages, or custom mathematical expressions directly in the selected table cell, just like in Microsoft Word.
       </p>
 
@@ -164,7 +164,7 @@ export function TableFormula({ editor, close, notify }: TableFormulaProps) {
           placeholder="=SUM(ABOVE)"
           style={{
             padding: "8px 10px",
-            border: "1px solid #bcc9c1",
+            border: "1px solid #b8bfcd",
             borderRadius: "4px",
             fontFamily: "monospace",
             fontSize: "14px",
@@ -175,7 +175,7 @@ export function TableFormula({ editor, close, notify }: TableFormulaProps) {
 
       {/* Quick Paste Functions */}
       <div style={{ marginBottom: "14px" }}>
-        <span style={{ fontSize: "12px", color: "#475e51", fontWeight: 600, display: "block", marginBottom: "4px" }}>
+        <span style={{ fontSize: "12px", color: "#404d65", fontWeight: 600, display: "block", marginBottom: "4px" }}>
           Quick Functions:
         </span>
         <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
@@ -188,8 +188,8 @@ export function TableFormula({ editor, close, notify }: TableFormulaProps) {
                 padding: "4px 10px",
                 fontSize: "11px",
                 fontWeight: 600,
-                border: "1px solid #cad5cd",
-                background: "#f4f7f5",
+                border: "1px solid #c7cdd8",
+                background: "#f3f5f8",
                 borderRadius: "3px",
                 cursor: "pointer",
               }}
@@ -204,8 +204,8 @@ export function TableFormula({ editor, close, notify }: TableFormulaProps) {
               padding: "4px 10px",
               fontSize: "11px",
               fontWeight: 600,
-              border: "1px solid #cad5cd",
-              background: "#f4f7f5",
+              border: "1px solid #c7cdd8",
+              background: "#f3f5f8",
               borderRadius: "3px",
               cursor: "pointer",
             }}
@@ -221,7 +221,7 @@ export function TableFormula({ editor, close, notify }: TableFormulaProps) {
         <select
           value={format}
           onChange={(e) => setFormat(e.target.value)}
-          style={{ padding: "8px 10px", border: "1px solid #bcc9c1", borderRadius: "4px", background: "white" }}
+          style={{ padding: "8px 10px", border: "1px solid #b8bfcd", borderRadius: "4px", background: "white" }}
         >
           {NUMBER_FORMATS.map((fmt) => (
             <option key={fmt.format} value={fmt.format}>
@@ -234,20 +234,20 @@ export function TableFormula({ editor, close, notify }: TableFormulaProps) {
       {/* Detected Context & Preview */}
       <div
         style={{
-          background: "#eef4f0",
-          border: "1px solid #d0ded5",
+          background: "#ecf0f6",
+          border: "1px solid #ccd4e2",
           borderRadius: "6px",
           padding: "12px 14px",
           marginBottom: "18px",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: "12px", fontWeight: 600, color: "#324d3f" }}>Calculated Result:</span>
-          <span style={{ fontSize: "18px", fontWeight: 700, color: "#19513d", fontFamily: "monospace" }}>
+          <span style={{ fontSize: "12px", fontWeight: 600, color: "#2a3955" }}>Calculated Result:</span>
+          <span style={{ fontSize: "18px", fontWeight: 700, color: "#15449c", fontFamily: "monospace" }}>
             {calculatedResult}
           </span>
         </div>
-        <div style={{ fontSize: "11px", color: "#60786b", marginTop: "6px" }}>
+        <div style={{ fontSize: "11px", color: "#59667f", marginTop: "6px" }}>
           {tableData ? (
             <>
               Detected {tableData.aboveNumbers.length} number(s) above and {tableData.leftNumbers.length} number(s) to the left.
@@ -263,7 +263,7 @@ export function TableFormula({ editor, close, notify }: TableFormulaProps) {
         <button
           type="button"
           onClick={close}
-          style={{ padding: "7px 16px", border: "1px solid #bbc8c0", background: "white", borderRadius: "4px" }}
+          style={{ padding: "7px 16px", border: "1px solid #b7becc", background: "white", borderRadius: "4px" }}
         >
           Cancel
         </button>
@@ -272,7 +272,7 @@ export function TableFormula({ editor, close, notify }: TableFormulaProps) {
           onClick={handleInsert}
           style={{
             padding: "7px 20px",
-            background: "#246c53",
+            background: "#1a53be",
             color: "white",
             fontWeight: 600,
             borderRadius: "4px",

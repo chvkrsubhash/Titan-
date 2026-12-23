@@ -17,7 +17,7 @@ const FONTS = [
 const COLORS = [
   { name: "Classic Navy", hex: "#0f2b48" },
   { name: "Dark Ink", hex: "#111827" },
-  { name: "Emerald Green", hex: "#065f46" },
+  { name: "Emerald Green", hex: "#154398" },
   { name: "Royal Purple", hex: "#581c87" },
 ];
 
@@ -135,9 +135,9 @@ export function SignaturePad({ editor, close, notify }: SignaturePadProps) {
   };
 
   return (
-    <div className="signature-pad-dialog" style={{ width: "100%", maxWidth: "560px", color: "#1f3328" }}>
+    <div className="signature-pad-dialog" style={{ width: "100%", maxWidth: "560px", color: "#192439" }}>
       {/* Tabs */}
-      <div style={{ display: "flex", borderBottom: "2px solid #d4ded8", marginBottom: "16px", gap: "6px" }}>
+      <div style={{ display: "flex", borderBottom: "2px solid #d1d7e1", marginBottom: "16px", gap: "6px" }}>
         <button
           type="button"
           onClick={() => setTab("draw")}
@@ -146,9 +146,9 @@ export function SignaturePad({ editor, close, notify }: SignaturePadProps) {
             fontWeight: 600,
             fontSize: "13px",
             border: "none",
-            borderBottom: tab === "draw" ? "3px solid #23654d" : "3px solid transparent",
-            background: tab === "draw" ? "#f0f5f2" : "transparent",
-            color: tab === "draw" ? "#184534" : "#51665a",
+            borderBottom: tab === "draw" ? "3px solid #1950b7" : "3px solid transparent",
+            background: tab === "draw" ? "#eef1f7" : "transparent",
+            color: tab === "draw" ? "#143f91" : "#4b566c",
             borderRadius: "4px 4px 0 0",
             cursor: "pointer",
           }}
@@ -163,9 +163,9 @@ export function SignaturePad({ editor, close, notify }: SignaturePadProps) {
             fontWeight: 600,
             fontSize: "13px",
             border: "none",
-            borderBottom: tab === "type" ? "3px solid #23654d" : "3px solid transparent",
-            background: tab === "type" ? "#f0f5f2" : "transparent",
-            color: tab === "type" ? "#184534" : "#51665a",
+            borderBottom: tab === "type" ? "3px solid #1950b7" : "3px solid transparent",
+            background: tab === "type" ? "#eef1f7" : "transparent",
+            color: tab === "type" ? "#143f91" : "#4b566c",
             borderRadius: "4px 4px 0 0",
             cursor: "pointer",
           }}
@@ -176,7 +176,7 @@ export function SignaturePad({ editor, close, notify }: SignaturePadProps) {
 
       {/* Color picker row */}
       <div style={{ display: "flex", gap: "10px", alignItems: "center", marginBottom: "14px" }}>
-        <span style={{ fontSize: "12px", fontWeight: 600, color: "#465f52" }}>Ink Color:</span>
+        <span style={{ fontSize: "12px", fontWeight: 600, color: "#3f4d66" }}>Ink Color:</span>
         {COLORS.map((col) => (
           <button
             key={col.hex}
@@ -188,7 +188,7 @@ export function SignaturePad({ editor, close, notify }: SignaturePadProps) {
               height: "22px",
               borderRadius: "50%",
               background: col.hex,
-              border: selectedColor.hex === col.hex ? "3px solid #75a48e" : "1px solid #ccc",
+              border: selectedColor.hex === col.hex ? "3px solid #6781b2" : "1px solid #ccc",
               cursor: "pointer",
             }}
           />
@@ -199,9 +199,9 @@ export function SignaturePad({ editor, close, notify }: SignaturePadProps) {
         <div>
           <div
             style={{
-              border: "2px dashed #b5c7bd",
+              border: "2px dashed #b0bacc",
               borderRadius: "6px",
-              background: "#fafcfb",
+              background: "#f9fbfd",
               position: "relative",
               overflow: "hidden",
             }}
@@ -224,7 +224,7 @@ export function SignaturePad({ editor, close, notify }: SignaturePadProps) {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#94a89d",
+                  color: "#8e99ae",
                   pointerEvents: "none",
                   fontSize: "14px",
                 }}
@@ -237,7 +237,7 @@ export function SignaturePad({ editor, close, notify }: SignaturePadProps) {
             <button
               type="button"
               onClick={clearCanvas}
-              style={{ fontSize: "12px", color: "#61776b", border: "none", background: "transparent", cursor: "pointer", textDecoration: "underline" }}
+              style={{ fontSize: "12px", color: "#5a677e", border: "none", background: "transparent", cursor: "pointer", textDecoration: "underline" }}
             >
               Clear Pad
             </button>
@@ -251,11 +251,11 @@ export function SignaturePad({ editor, close, notify }: SignaturePadProps) {
               type="text"
               value={typedName}
               onChange={(e) => setTypedName(e.target.value)}
-              style={{ padding: "8px 10px", border: "1px solid #bcc9c1", borderRadius: "4px", fontSize: "14px" }}
+              style={{ padding: "8px 10px", border: "1px solid #b8bfcd", borderRadius: "4px", fontSize: "14px" }}
             />
           </label>
 
-          <span style={{ fontSize: "12px", fontWeight: 600, color: "#465f52", display: "block", marginBottom: "6px" }}>
+          <span style={{ fontSize: "12px", fontWeight: 600, color: "#3f4d66", display: "block", marginBottom: "6px" }}>
             Signature Style:
           </span>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginBottom: "14px" }}>
@@ -266,8 +266,8 @@ export function SignaturePad({ editor, close, notify }: SignaturePadProps) {
                 onClick={() => setSelectedFont(f)}
                 style={{
                   padding: "10px",
-                  border: selectedFont.name === f.name ? "2px solid #246c53" : "1px solid #ccd8cf",
-                  background: selectedFont.name === f.name ? "#e3efe9" : "white",
+                  border: selectedFont.name === f.name ? "2px solid #1a53be" : "1px solid #c8cfdc",
+                  background: selectedFont.name === f.name ? "#dfe6f3" : "white",
                   borderRadius: "4px",
                   cursor: "pointer",
                   textAlign: "center",
@@ -276,7 +276,7 @@ export function SignaturePad({ editor, close, notify }: SignaturePadProps) {
                 <div style={{ font: f.style, color: selectedColor.hex, fontSize: "18px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {typedName || "Signature"}
                 </div>
-                <div style={{ fontSize: "11px", color: "#61776c", marginTop: "4px" }}>{f.name}</div>
+                <div style={{ fontSize: "11px", color: "#5a677e", marginTop: "4px" }}>{f.name}</div>
               </button>
             ))}
           </div>
@@ -284,11 +284,11 @@ export function SignaturePad({ editor, close, notify }: SignaturePadProps) {
       )}
 
       {/* Footer Actions */}
-      <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px", marginTop: "16px", borderTop: "1px solid #d4ded8", paddingTop: "12px" }}>
+      <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px", marginTop: "16px", borderTop: "1px solid #d1d7e1", paddingTop: "12px" }}>
         <button
           type="button"
           onClick={close}
-          style={{ padding: "7px 16px", border: "1px solid #bbc8c0", background: "white", borderRadius: "4px" }}
+          style={{ padding: "7px 16px", border: "1px solid #b7becc", background: "white", borderRadius: "4px" }}
         >
           Cancel
         </button>
@@ -297,7 +297,7 @@ export function SignaturePad({ editor, close, notify }: SignaturePadProps) {
           onClick={handleInsert}
           style={{
             padding: "7px 20px",
-            background: "#246c53",
+            background: "#1a53be",
             color: "white",
             fontWeight: 600,
             borderRadius: "4px",

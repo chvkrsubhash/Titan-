@@ -15,6 +15,8 @@ import * as I from "lucide-react";
 import { extensions } from "./extensions";
 import {
   api,
+  deleteForever,
+  fullDoc,
   listDocs,
   newDoc,
   persist,
@@ -39,7 +41,9 @@ import { RedactionTool } from "./RedactionTool";
 import { WritingHabits } from "./WritingHabits";
 import { TemplateHub } from "./TemplateHub";
 import { WikiLinks } from "./WikiLinks";
+import { Logo, Rail, type RailItem } from "./Brand";
 import "./style.css";
+import "./theme.css";
 
 const Live = lazy(() => import("./Live"));
 
@@ -67,11 +71,6 @@ export function Tool({
     >
       <Icon size={17} strokeWidth={1.65} />
     </button>
-  );
-}
-function Logo() {
-  return (
-    <img className="titan-logo" src="/titan-icon.png" alt="Titan, a product of AkashaVyom Labs" />
   );
 }
 export function Modal({
@@ -119,6 +118,35 @@ export class Boundary extends Component<
   }
 }
 
+const sections: RailItem[] = [
+  { id: "File", label: "File", icon: I.FileText },
+  { id: "Home", label: "Write", icon: I.PenLine },
+  { id: "Insert", label: "Add", icon: I.Plus },
+  { id: "Design", label: "Style", icon: I.Palette },
+  { id: "Layout", label: "Page", icon: I.RectangleVertical },
+  { id: "References", label: "Sources", icon: I.Quote },
+  { id: "Mailings", label: "Letters", icon: I.Mails },
+  { id: "Review", label: "Review", icon: I.MessageSquareText },
+  { id: "View", label: "View", icon: I.Eye },
+  { id: "Help", label: "Help", icon: I.CircleHelp },
+];
+
+/** First words of a document, for its preview card. */
+function excerpt(doc: Doc, limit = 220) {
+  if (doc.excerpt !== undefined) return doc.excerpt;
+  let text = "";
+  const walk = (node: Doc["content"]) => {
+    if (text.length >= limit) return;
+    if (node.type === "text") text += node.text ?? "";
+    node.content?.forEach(walk);
+    if (["paragraph", "heading"].includes(node.type ?? "")) text += "\n";
+  };
+  // The card already shows the title, so skip a heading at the very start.
+  const blocks = doc.content?.content ?? [];
+  blocks.slice(blocks[0]?.type === "heading" ? 1 : 0).forEach(walk);
+  return text.trim().slice(0, limit);
+}
+
 export default function App() {
   const [account, setAccount] = useState(""),
     [docs, setDocs] = useState<Doc[]>([]),
@@ -130,7 +158,7 @@ export default function App() {
     [filter, setFilter] = useState("My documents"),
     [query, setQuery] = useState(""),
     [sort, setSort] = useState("updated"),
-    [grid, setGrid] = useState(false);
+    [grid, setGrid] = useState(true);
   const [cloudTemplates, setCloudTemplates] = useState<
     { title: string; content: Doc["content"] }[]
   >([]);
@@ -158,7 +186,7 @@ export default function App() {
     if (requested && email && !doc)
       err("This account has no access to the requested document.");
     if (doc) sessionStorage.setItem("last:" + email, doc.id);
-    open(doc || null);
+    open(doc ? await fullDoc(doc, email) : null);
     setReady(true);
   }, []);
   useEffect(() => {
@@ -170,9 +198,24 @@ export default function App() {
       await boot(email, true);
     })().catch((e) => err(e.message));
   }, [boot]);
-  const pick = (d: Doc) => {
-    open(d);
-    sessionStorage.setItem("last:" + account, d.id);
+  const pick = async (d: Doc) => {
+    try {
+      open(await fullDoc(d, account));
+      sessionStorage.setItem("last:" + account, d.id);
+    } catch (e) {
+      err(String(e));
+    }
+  };
+  const erase = async (items: Doc[]) => {
+    const what =
+      items.length === 1 ? `“${items[0].title}”` : `${items.length} documents`;
+    if (!confirm(`Delete ${what} forever? This cannot be undone.`)) return;
+    try {
+      await deleteForever(items.map((d) => d.id), account);
+      await dashboard();
+    } catch (e) {
+      err(String(e));
+    }
   };
   useEffect(() => {
     if (!account) {
@@ -211,12 +254,14 @@ export default function App() {
   };
   const actions = async (d: Doc, change: Partial<Doc>) => {
     try {
-      await persist({ ...d, ...change }, account);
+      await persist({ ...(await fullDoc(d, account)), ...change }, account);
       await dashboard();
     } catch (e) {
       err(String(e));
     }
   };
+  // Everything in the trash that this person may delete, not only what a search shows.
+  const owned = docs.filter((d) => d.deleted && (!d.owner || d.owner === account));
   const visible = docs
     .filter(
       (d) =>
@@ -264,75 +309,70 @@ export default function App() {
         />
       ) : (
         <div className="library">
-          <header>
-            <Logo />
-            <button onClick={() => setAuth(true)}>
-              {account || "Sign in"}
+          <aside>
+            <Logo wordmark />
+            <button className="primary" onClick={() => create("Blank document")}>
+              <I.Plus size={17} />
+              New document
             </button>
-          </header>
-          <div className="librarybody">
-            <aside>
-              <small>WORKSPACE</small>
-              {[
-                "Home",
-                "My documents",
-                "Recent",
-                "Favorites",
-                "Shared with me",
-                "Templates",
-                "Trash",
-                "Settings",
-              ].map((n, i) => {
-                const Icon = [
-                  I.House,
-                  I.Files,
-                  I.Clock3,
-                  I.Star,
-                  I.Users,
-                  I.LayoutTemplate,
-                  I.Trash2,
-                  I.Settings,
-                ][i];
-                return (
-                  <button
-                    key={n}
-                    className={filter === n ? "selected" : ""}
-                    onClick={() => {
-                      setFilter(n);
-                      selectFolder("");
-                    }}
-                  >
-                    <Icon size={17} />
-                    {n}
-                  </button>
-                );
-              })}
-            </aside>
-            <main>
-              <div className="libtitle">
-                <h1>{filter}</h1>
+            <nav aria-label="Library">
+              {(
+                [
+                  ["Home", I.House],
+                  ["My documents", I.Files],
+                  ["Favorites", I.Star],
+                  ["Shared with me", I.Users],
+                  ["Templates", I.LayoutTemplate],
+                  ["Trash", I.Trash2],
+                  ["Settings", I.Settings],
+                ] as const
+              ).map(([n, Icon]) => (
                 <button
-                  className="primary"
-                  onClick={() => create("Blank document")}
+                  key={n}
+                  className={filter === n ? "selected" : ""}
+                  aria-current={filter === n ? "page" : undefined}
+                  onClick={() => {
+                    setFilter(n);
+                    selectFolder("");
+                  }}
                 >
-                  <I.Plus size={16} />
-                  New document
+                  <Icon size={18} strokeWidth={1.7} />
+                  <span>{n}</span>
                 </button>
-              </div>
-              {filter === "Home" && (
-                <div className="cards">
-                  {[
-                    "Blank document",
-                    "Project proposal",
-                    "Meeting minutes",
-                  ].map((t) => (
-                    <button key={t} onClick={() => create(t)}>
-                      <I.FilePlus2 />
-                      {t}
-                    </button>
-                  ))}
+              ))}
+            </nav>
+            <button className="accountbtn" onClick={() => setAuth(true)}>
+              <I.CircleUserRound size={18} strokeWidth={1.7} />
+              <span>{account || "Sign in"}</span>
+            </button>
+          </aside>
+          <main>
+            {filter === "Home" ? (
+              <section className="welcome">
+                <h1>What will you write today?</h1>
+                <p>Start with a blank page or a ready-made layout.</p>
+                <div>
+                  {["Blank document", "Project proposal", "Meeting minutes"].map(
+                    (t) => (
+                      <button key={t} onClick={() => create(t)}>
+                        <I.FilePlus2 size={18} />
+                        {t}
+                      </button>
+                    ),
+                  )}
                 </div>
-              )}
+              </section>
+            ) : (
+              <div className="libhead">
+                <h1>{filter}</h1>
+                {filter === "Trash" && owned.length > 0 && (
+                  <button className="danger" onClick={() => erase(owned)}>
+                    <I.Trash2 size={17} />
+                    Empty trash
+                  </button>
+                )}
+              </div>
+            )}
               {filter === "Settings" ? (
                 <label className="setting">
                   Default editor zoom
@@ -351,10 +391,10 @@ export default function App() {
                   </select>
                 </label>
               ) : filter === "Templates" ? (
-                <div className="cards">
+                <div className="cards templates">
                   {Object.keys(templates).map((t) => (
                     <button key={t} onClick={() => create(t)}>
-                      <I.FileText />
+                      <I.LayoutTemplate size={20} strokeWidth={1.7} />
                       {t}
                     </button>
                   ))}
@@ -397,8 +437,11 @@ export default function App() {
                   <div className={grid ? "cards" : "rows"}>
                     {visible.map((d) => (
                       <div key={d.id} className="docrow">
-                        <I.FileText size={23} />
                         <button disabled={d.deleted} onClick={() => pick(d)}>
+                          <span className="thumb" aria-hidden="true">
+                            <strong>{d.title}</strong>
+                            {excerpt(d)}
+                          </span>
                           <b>{d.title}</b>
                           <small>
                             {d.folder || "My documents"} ·{" "}
@@ -419,6 +462,13 @@ export default function App() {
                               label={d.deleted ? "Restore" : "Move to trash"}
                               run={() => actions(d, { deleted: !d.deleted })}
                             />
+                            {d.deleted && (
+                              <Tool
+                                icon={I.Trash2}
+                                label="Delete forever"
+                                run={() => erase([d])}
+                              />
+                            )}
                           </>
                         )}
                       </div>
@@ -427,8 +477,7 @@ export default function App() {
                   </div>
                 </>
               )}
-            </main>
-          </div>
+          </main>
         </div>
       )}
       {auth && (
@@ -439,6 +488,34 @@ export default function App() {
           {account ? (
             <>
               <p>{account}</p>
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const form = e.currentTarget;
+                  try {
+                    await api(
+                      "/account/password",
+                      "POST",
+                      Object.fromEntries(new FormData(form)),
+                    );
+                    form.reset();
+                    setAuth(false);
+                    err("Password changed. Other devices are signed out.");
+                  } catch (ex) {
+                    err(ex instanceof Error ? ex.message : String(ex));
+                  }
+                }}
+              >
+                <label>
+                  Current password
+                  <input name="current" type="password" required autoComplete="current-password" />
+                </label>
+                <label>
+                  New password
+                  <input name="new" type="password" minLength={10} required autoComplete="new-password" />
+                </label>
+                <button className="primary">Change password</button>
+              </form>
               <button
                 onClick={async () => {
                   try {
@@ -548,9 +625,13 @@ function Workspace({
   const [status, setStatus] = useState("Saved"),
     [tab, setTab] = useState("Home"),
     [outline, setOutline] = useState(true),
-    [ruler, setRuler] = useState(true),
+    [ruler, setRuler] = useState(false),
     [reading, setReading] = useState(false),
-    [zoom, setZoom] = useState(Number(localStorage.getItem("avl.zoom") || 85)),
+    [zoom, setZoom] = useState(
+      window.innerWidth < 760
+        ? Math.max(40, Math.floor(((window.innerWidth - 20) / px(initial.settings.width || "210mm")) * 100))
+        : Number(localStorage.getItem("avl.zoom") || 90),
+    ),
     [modal, dialog] = useState(""),
     [message, notify] = useState(""),
     [history, setHistory] = useState<Doc[]>([]),
@@ -626,6 +707,8 @@ function Workspace({
     {
       extensions: [...extensions, ...richExtensions],
       content: initial.content,
+      // A new document is ready to type in. Phones would open the keyboard.
+      autofocus: initial.revision <= 1 && window.innerWidth >= 760 ? "start" : false,
       editorProps: {
         attributes: {
           "aria-label": "Document content",
@@ -895,13 +978,17 @@ function Workspace({
           <I.EyeOff size={14} /> Exit Zen Mode <kbd style={{ background: "rgba(255,255,255,0.2)", padding: "1px 5px", borderRadius: "3px", fontSize: "10px" }}>Esc</kbd>
         </button>
       )}
+      <Rail
+        items={sections}
+        current={tab}
+        pick={(id) => setTab(id === tab ? "Home" : id)}
+        home={() => leave(dashboard)}
+      />
       <header className="top">
-        <Logo />
-        <span className="rule" />
         <button className="crumb" onClick={() => leave(dashboard)}>
-          Documents
+          <I.ArrowLeft size={16} />
+          <span>Documents</span>
         </button>
-        <I.ChevronRight size={13} />
         <button
           className="docname"
           title="Rename document"
@@ -913,7 +1000,7 @@ function Workspace({
           className="save"
           title={account ? "Cloud document" : "Stored on this device"}
         >
-          <I.Cloud size={17} />
+          {account ? <I.Cloud size={16} /> : <I.HardDrive size={16} />}
           {status}
         </span>
         <div className="push" />
@@ -929,17 +1016,27 @@ function Workspace({
           disabled={!editor.can().redo()}
           run={() => editor.chain().focus().redo().run()}
         />
-        <span className="rule" />
+        <button
+          className="mode"
+          aria-pressed={reading}
+          onClick={() => {
+            editor.setEditable(reading);
+            setReading(!reading);
+          }}
+        >
+          {reading ? <I.BookOpen size={16} /> : <I.Pencil size={16} />}
+          <span>{reading ? "Reading" : "Editing"}</span>
+        </button>
         <button className="commentsbtn" onClick={() => setComments(!comments)}>
-          <I.MessageSquareText size={15} />
-          Comments
+          <I.MessageSquareText size={16} />
+          <span>Comments</span>
         </button>
         <button
-          className="primary librarybtn"
+          className="primary"
           onClick={() => dialog("Share document")}
         >
-          <I.Share2 size={15} />
-          Share
+          <I.Share2 size={16} />
+          <span>Share</span>
         </button>
         <button
           className="avatar"
@@ -949,42 +1046,30 @@ function Workspace({
           {profileName}
         </button>
       </header>
-      <nav className="tabs">
-        {[
-          "File",
-          "Home",
-          "Insert",
-          "Design",
-          "Layout",
-          "References",
-          "Mailings",
-          "Review",
-          "View",
-          "Help",
-        ].map((n) => (
-          <button
-            key={n}
-            onClick={() => setTab(n)}
-            className={n === tab ? "current" : ""}
-          >
-            {n}
-          </button>
-        ))}
-        <button
-          className="mode"
-          onClick={() => {
-            editor.setEditable(reading);
-            setReading(!reading);
-          }}
-        >
-          {reading ? <I.BookOpen size={14} /> : <I.Pencil size={14} />}{" "}
-          {reading ? "Reading" : "Editing"} <I.ChevronDown size={12} />
-        </button>
-      </nav>
       <Ribbon
+        title={sections.find((x) => x.id === tab)?.label}
+        close={() => setTab("Home")}
         {...{
           editor,
           tab,
+          command,
+          doc,
+          update,
+          notify,
+          outline,
+          ruler,
+          zoom,
+          setZoom,
+          reading,
+        }}
+        toggleOutline={() => setOutline(!outline)}
+        toggleRuler={() => setRuler(!ruler)}
+      />
+      <Ribbon
+        dock
+        {...{
+          editor,
+          tab: "Home",
           command,
           doc,
           update,
@@ -1003,20 +1088,18 @@ function Workspace({
           <aside className="outline">
             <div className="sidehead">
               <span>
-                <I.PanelLeft size={16} />
-                Navigation
+                On this page
               </span>
               <Tool
-                icon={I.PanelLeftClose}
+                icon={I.X}
                 label="Hide navigation"
                 run={() => setOutline(false)}
               />
             </div>
-            <div className="outlabel">DOCUMENT OUTLINE</div>
             {heads.map((h, i) => (
               <button
                 key={h.pos}
-                className={"headinglink " + (highlight === i ? "chosen" : "")}
+                className={"headinglink level" + h.level + (highlight === i ? " chosen" : "")}
                 onClick={() => {
                   setHighlight(i);
                   editor
@@ -1027,21 +1110,12 @@ function Workspace({
                     .run();
                 }}
               >
-                {h.level === 1 ? (
-                  <I.FileText size={15} />
-                ) : (
-                  <span className="twig" />
-                )}
                 <span>{h.text}</span>
               </button>
             ))}
             {!heads.length && (
               <small>Add headings to navigate your document.</small>
             )}
-            <div className="asidebottom">
-              <I.HardDrive size={15} />
-              {account ? "Account workspace" : "Local workspace"}
-            </div>
           </aside>
         )}
         <div className="viewport" ref={frame}>
@@ -1069,10 +1143,10 @@ function Workspace({
                   outline:
                     doc.settings.pageBorder &&
                     doc.settings.pageBorder !== "none"
-                      ? "1px " + doc.settings.pageBorder + " #819488"
+                      ? "1px " + doc.settings.pageBorder + " #7b869a"
                       : undefined,
                   "--doc-col-gap": doc.settings.columnGap || "20mm",
-                  "--doc-col-rule": doc.settings.columnRule ? "1px solid #c9d5cd" : "none",
+                  "--doc-col-rule": doc.settings.columnRule ? "1px solid #c5ccd9" : "none",
                 } as any}
               >
                 <EditorContent editor={editor} />
@@ -1091,8 +1165,8 @@ function Workspace({
         )}
       </section>
       <footer>
-        <button onClick={() => setOutline(!outline)} title="Toggle Outline Navigation">
-          <I.PanelLeft size={14} />
+        <button onClick={() => setOutline(!outline)} title="Show or hide headings" aria-label="Show or hide headings">
+          <I.ListTree size={15} />
         </button>
         <span>
           Page {pg[0]} of {pg[1]}
@@ -1110,28 +1184,6 @@ function Workspace({
           <i />
           <span>{Math.max(1, Math.ceil(words / 200))} min read</span>
         </button>
-        <i />
-        <span
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "5px",
-            fontSize: "12px",
-            color: status === "Saved" ? "#226a48" : status === "Saving…" ? "#b58105" : "#b03a2e",
-            fontWeight: 500,
-          }}
-          title={`Save status: ${status}`}
-        >
-          <span
-            style={{
-              width: "7px",
-              height: "7px",
-              borderRadius: "50%",
-              background: status === "Saved" ? "#22c55e" : status === "Saving…" ? "#f59e0b" : "#ef4444",
-            }}
-          />
-          {status === "Saved" ? `Saved to ${account ? "Cloud" : "Device"}` : status}
-        </span>
         <div className="push" />
         <button
           type="button"
@@ -1142,8 +1194,8 @@ function Workspace({
             gap: "4px",
             padding: "2px 8px",
             borderRadius: "4px",
-            background: typewriter ? "#d2e4da" : "transparent",
-            color: typewriter ? "#174a36" : "inherit",
+            background: typewriter ? "#cdd7e9" : "transparent",
+            color: typewriter ? "#144194" : "inherit",
           }}
           title="Keep active line vertically centered while typing"
         >
@@ -1160,8 +1212,8 @@ function Workspace({
             gap: "4px",
             padding: "2px 8px",
             borderRadius: "4px",
-            background: zen ? "#d2e4da" : "transparent",
-            color: zen ? "#174a36" : "inherit",
+            background: zen ? "#cdd7e9" : "transparent",
+            color: zen ? "#144194" : "inherit",
           }}
           title="Distraction-free writing mode"
         >

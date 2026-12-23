@@ -131,8 +131,8 @@ export function RedactionTool({ editor, close, notify }: RedactionToolProps) {
   };
 
   return (
-    <div className="redaction-tool-dialog" style={{ width: "100%", maxWidth: "620px", color: "#1f3328" }}>
-      <p style={{ fontSize: "13px", color: "#546a5d", margin: "0 0 14px 0" }}>
+    <div className="redaction-tool-dialog" style={{ width: "100%", maxWidth: "620px", color: "#192439" }}>
+      <p style={{ fontSize: "13px", color: "#4d5a71", margin: "0 0 14px 0" }}>
         Protect sensitive confidentiality. Automatically detect Personally Identifiable Information (PII) such as emails, phone numbers, credit card numbers, and custom terms, and black them out permanently before sharing.
       </p>
 
@@ -143,7 +143,7 @@ export function RedactionTool({ editor, close, notify }: RedactionToolProps) {
           placeholder="Add custom keyword or phrase to redact (e.g. Confidential Project)..."
           value={customKeyword}
           onChange={(e) => setCustomKeyword(e.target.value)}
-          style={{ flex: 1, padding: "7px 10px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+          style={{ flex: 1, padding: "7px 10px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
         />
       </div>
 
@@ -172,15 +172,15 @@ export function RedactionTool({ editor, close, notify }: RedactionToolProps) {
 
       {/* Select All / Deselect Toolbar */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-        <span style={{ fontSize: "12px", fontWeight: 700, color: "#375043" }}>
+        <span style={{ fontSize: "12px", fontWeight: 700, color: "#303e58" }}>
           Detected Sensitive Items ({detectedItems.length}):
         </span>
         <div style={{ display: "flex", gap: "8px", fontSize: "11px" }}>
-          <button type="button" onClick={selectAll} style={{ color: "#246c53", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>
+          <button type="button" onClick={selectAll} style={{ color: "#1a53be", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>
             Select All
           </button>
           <span>·</span>
-          <button type="button" onClick={deselectAll} style={{ color: "#60786b", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>
+          <button type="button" onClick={deselectAll} style={{ color: "#59667f", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>
             Deselect All
           </button>
         </div>
@@ -191,7 +191,7 @@ export function RedactionTool({ editor, close, notify }: RedactionToolProps) {
         style={{
           maxHeight: "220px",
           overflowY: "auto",
-          border: "1px solid #c9d7cf",
+          border: "1px solid #c5cddb",
           borderRadius: "4px",
           background: "white",
         }}
@@ -207,9 +207,9 @@ export function RedactionTool({ editor, close, notify }: RedactionToolProps) {
                 alignItems: "center",
                 gap: "10px",
                 padding: "8px 12px",
-                borderBottom: "1px solid #eef2ef",
+                borderBottom: "1px solid #edeff3",
                 cursor: "pointer",
-                background: isChecked ? "#f4faf6" : "transparent",
+                background: isChecked ? "#f3f6fb" : "transparent",
               }}
             >
               <input type="checkbox" checked={isChecked} onChange={() => {}} />
@@ -239,25 +239,25 @@ export function RedactionTool({ editor, close, notify }: RedactionToolProps) {
               >
                 {item.type}
               </span>
-              <span style={{ fontSize: "13px", fontFamily: "monospace", color: "#1f3328" }}>
+              <span style={{ fontSize: "13px", fontFamily: "monospace", color: "#192439" }}>
                 {item.text}
               </span>
             </div>
           );
         })}
         {detectedItems.length === 0 && (
-          <div style={{ padding: "30px", textAlign: "center", color: "#61776c", fontSize: "13px" }}>
+          <div style={{ padding: "30px", textAlign: "center", color: "#5a677e", fontSize: "13px" }}>
             No emails, phone numbers, or card numbers detected in the document.
           </div>
         )}
       </div>
 
       {/* Footer Actions */}
-      <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px", marginTop: "16px", borderTop: "1px solid #d4ded8", paddingTop: "12px" }}>
+      <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px", marginTop: "16px", borderTop: "1px solid #d1d7e1", paddingTop: "12px" }}>
         <button
           type="button"
           onClick={close}
-          style={{ padding: "7px 16px", border: "1px solid #bbc8c0", background: "white", borderRadius: "4px" }}
+          style={{ padding: "7px 16px", border: "1px solid #b7becc", background: "white", borderRadius: "4px" }}
         >
           Cancel
         </button>
@@ -267,7 +267,7 @@ export function RedactionTool({ editor, close, notify }: RedactionToolProps) {
           onClick={handleApplyRedaction}
           style={{
             padding: "7px 22px",
-            background: selectedIds.size === 0 ? "#819b8f" : "#b91c1c",
+            background: selectedIds.size === 0 ? "#7988a3" : "#b91c1c",
             color: "white",
             fontWeight: 600,
             borderRadius: "4px",

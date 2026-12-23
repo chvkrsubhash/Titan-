@@ -21,6 +21,7 @@ import { richExtensions, px, escapeText } from "./advanced";
 import { api, type Doc } from "./store";
 import { Modal, Tool } from "./App";
 import { Ribbon } from "./Ribbon";
+import { Rail } from "./Brand";
 import { wordExport } from "./More";
 
 export function encode(update: Uint8Array) {
@@ -77,7 +78,7 @@ export default function Live({
         Collaboration.configure({ document: ydoc }),
         Caret.configure({
           provider: { awareness },
-          user: { name: account, color: "#508565" },
+          user: { name: account, color: "#405e95" },
         }),
       ],
       editable: false,
@@ -297,68 +298,73 @@ export default function Live({
   }
   return (
     <div className="app">
+      <Rail
+        items={[
+          { id: "Home", label: "Write", icon: I.PenLine },
+          { id: "Export", label: "Export", icon: I.FileDown },
+        ]}
+        current={tab}
+        pick={(id) => setTab(id === tab ? "Home" : id)}
+        home={exit}
+      />
       <header className="top">
-        <img className="titan-logo" src="/titan-icon.png" alt="Titan, a product of AkashaVyom Labs" />
-        <span className="rule" />
-        <button onClick={exit}>Documents</button>
-        <I.ChevronRight size={14} />
-        <b>{doc.title}</b>
+        <button className="crumb" onClick={exit}>
+          <I.ArrowLeft size={16} />
+          <span>Documents</span>
+        </button>
+        <b className="docname">{doc.title}</b>
         <span className="save">{status}</span>
         <div className="push" />
-        <span>{users} online</span>
+        <span className="online">
+          {users} online · {doc.role || "owner"}
+        </span>
         <button className="commentsbtn" onClick={() => show(!showComments)}>
-          <I.MessageSquare size={15} />
-          Comments
+          <I.MessageSquareText size={16} />
+          <span>Comments</span>
         </button>
         {owner && (
           <button className="primary" onClick={loadAccess}>
-            <I.Share2 size={15} />
-            Share
+            <I.Share2 size={16} />
+            <span>Share</span>
           </button>
         )}
       </header>
-      <nav className="tabs">
-        {["Home", "Export"].map((n) => (
-          <button
-            key={n}
-            className={tab === n ? "current" : ""}
-            onClick={() => setTab(n)}
-          >
-            {n}
-          </button>
-        ))}
-        <span className="mode">{doc.role || "owner"}</span>
-      </nav>
-      {tab === "Home" ? (
-        <Ribbon
-          editor={editor}
-          tab="Home"
-          command={() => find(true)}
-          doc={doc}
-          update={() => {}}
-          notify={err}
-          outline={false}
-          ruler={false}
-          zoom={100}
-          setZoom={() => {}}
-          reading={!canEdit || !online}
-          toggleOutline={() => {}}
-          toggleRuler={() => {}}
-        />
-      ) : (
-        <div className="ribbon">
-          <button onClick={() => window.print()}>Print or save PDF</button>
-          <button
-            onClick={() =>
-              wordExport({ ...doc, content: editor.getJSON() }).catch((ex) =>
-                err(String(ex)),
-              )
-            }
-          >
-            Download DOCX
-          </button>
+      {tab === "Export" && (
+        <div className="tools" role="region" aria-label="Export">
+          <div className="toolshead">
+            <h2>Export</h2>
+            <Tool icon={I.X} label="Close panel" run={() => setTab("Home")} />
+          </div>
+          <div className="exports">
+            <button onClick={() => window.print()}>Print or save PDF</button>
+            <button
+              onClick={() =>
+                wordExport({ ...doc, content: editor.getJSON() }).catch((ex) =>
+                  err(String(ex)),
+                )
+              }
+            >
+              Download DOCX
+            </button>
+          </div>
         </div>
       )}
+      <Ribbon
+        dock
+        editor={editor}
+        tab="Home"
+        command={() => find(true)}
+        doc={doc}
+        update={() => {}}
+        notify={err}
+        outline={false}
+        ruler={false}
+        zoom={100}
+        setZoom={() => {}}
+        reading={!canEdit || !online}
+        toggleOutline={() => {}}
+        toggleRuler={() => {}}
+      />
       <section className="desk">
         <div className="viewport">
           <div className="stage">
