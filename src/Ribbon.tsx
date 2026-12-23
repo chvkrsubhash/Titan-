@@ -26,6 +26,7 @@ function Tile({
   return (
     <button
       className="tile"
+      title={label}
       onMouseDown={(e) => e.preventDefault()}
       onClick={run}
     >
@@ -56,6 +57,10 @@ type Props = {
   reading: boolean;
   toggleOutline: () => void;
   toggleRuler: () => void;
+  /** The small bar above the page. Without it, this is the side panel. */
+  dock?: boolean;
+  title?: string;
+  close?: () => void;
 };
 export function Ribbon({
   editor: e,
@@ -70,6 +75,9 @@ export function Ribbon({
   reading,
   toggleOutline,
   toggleRuler,
+  dock = false,
+  title,
+  close,
 }: Props) {
   useEditorState({
     editor: e,
@@ -162,16 +170,19 @@ export function Ribbon({
     items: string[],
     change: (v: string) => void,
   ) => (
-    <select
-      title={label}
-      aria-label={label}
-      value={value}
-      onChange={(ev) => change(ev.target.value)}
-    >
-      {Array.from(new Set([value, ...items])).map((i) => (
-        <option key={i}>{i}</option>
-      ))}
-    </select>
+    <label className="field" key={label}>
+      <span>{label}</span>
+      <select
+        title={label}
+        aria-label={label}
+        value={value}
+        onChange={(ev) => change(ev.target.value)}
+      >
+        {Array.from(new Set([value, ...items])).map((i) => (
+          <option key={i}>{i}</option>
+        ))}
+      </select>
+    </label>
   );
   const type = e.isActive("heading", { level: 1 })
     ? "Title"
@@ -196,7 +207,7 @@ export function Ribbon({
       return;
     }
     if (v === "Subtitle") {
-      c().setParagraph().setFontSize("15pt").setColor("#5f7165").run();
+      c().setParagraph().setFontSize("15pt").setColor("#5a6476").run();
       return;
     }
     if (v === "Normal") c().clearNodes().run();
@@ -222,25 +233,42 @@ export function Ribbon({
   const locked =
     reading && ["Home", "Insert", "Layout", "References","Mailings","Design"].includes(tab);
   return (
-    <div className={"ribbon " + (locked ? "locked" : "")} inert={locked}>
-      {tab === "Home" ? (
+    <div
+      className={(dock ? "dock " : "tools ") + (locked ? "locked" : "")}
+      role={dock ? "toolbar" : "region"}
+      aria-label={dock ? "Formatting" : (title ?? "Tools")}
+      hidden={!dock && tab === "Home"}
+      inert={locked}
+    >
+      {!dock && tab !== "Home" && (
+        <div className="toolshead">
+          <h2>{title}</h2>
+          {close && <Tool icon={I.X} label="Close panel" run={close} />}
+        </div>
+      )}
+      {dock ? (
         <>
-          <Group name="Clipboard">
-            {tile(I.Clipboard, "Paste", () => clipboard("paste"))}
-            <div className="stack">
-              {t(I.Scissors, "Cut", () => clipboard("cut"))}
-              {t(I.Copy, "Copy", () => clipboard("copy"))}
-            </div>
-            <div className="stack">
-              {t(I.ClipboardType, "Paste without formatting", () =>
-                clipboard("plain"),
-              )}
-              {t(I.Paintbrush, "Format painter", paint)}
-            </div>
-          </Group>
-          <Group name="Font">
-            <div className="two">
-              <div>
+          <div className="dockset">
+            <select
+              aria-label="Text style"
+              title="Text style"
+              value={type}
+              onChange={(ev) => style(ev.target.value)}
+            >
+                {[
+                  "Normal",
+                  "Title",
+                  "Subtitle",
+                  "Heading 1",
+                  "Heading 2",
+                  "Heading 3",
+                  "Quote",
+                  ...(doc.live ? [] : ["Save custom style"]),
+                  ...Object.keys(doc.settings.styles || {}),
+                ].map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+            </select>
                 {select(
                   "Font family",
                   attrs.fontFamily || "Aptos",
@@ -307,25 +335,8 @@ export function Ribbon({
                       .setFontSize(v + "pt")
                       .run(),
                 )}
-                {t(I.AArrowUp, "Increase font size", () =>
-                  c()
-                    .setFontSize(
-                      Math.min(144, (parseFloat(attrs.fontSize) || 12) + 1) + "pt",
-                    )
-                    .run(),
-                )}
-                {t(I.AArrowDown, "Decrease font size", () =>
-                  c()
-                    .setFontSize(
-                      Math.max(6, (parseFloat(attrs.fontSize) || 12) - 1) + "pt",
-                    )
-                    .run(),
-                )}
-                {t(I.RemoveFormatting, "Clear formatting", () =>
-                  c().unsetAllMarks().run(),
-                )}
-              </div>
-              <div>
+          </div>
+          <div className="dockset">
                 {t(
                   I.Bold,
                   "Bold",
@@ -343,12 +354,6 @@ export function Ribbon({
                   "Underline",
                   () => c().toggleUnderline().run(),
                   e.isActive("underline"),
-                )}
-                {t(
-                  I.Strikethrough,
-                  "Strikethrough",
-                  () => c().toggleStrike().run(),
-                  e.isActive("strike"),
                 )}
                 <label className="color" title="Text highlight">
                   <I.Highlighter size={16} />
@@ -368,16 +373,12 @@ export function Ribbon({
                   <input
                     type="color"
                     aria-label="Font color"
-                    defaultValue="#26584b"
+                    defaultValue="#184cae"
                     onChange={(ev) => c().setColor(ev.target.value).run()}
                   />
                 </label>
-              </div>
-            </div>
-          </Group>
-          <Group name="Paragraph">
-            <div className="two">
-              <div>
+          </div>
+          <div className="dockset">
                 {t(
                   I.List,
                   "Bulleted list",
@@ -390,11 +391,6 @@ export function Ribbon({
                   () => c().toggleOrderedList().run(),
                   e.isActive("orderedList"),
                 )}
-                {t(I.IndentDecrease, "Decrease indent", () => indent(-1))}
-                {t(I.IndentIncrease, "Increase indent", () => indent(1))}
-                {t(I.Pilcrow, "Formatting marks", toggleMarks, marks)}
-              </div>
-              <div>
                 {(["left", "center", "right", "justify"] as const).map((a, i) =>
                   t(
                     [I.AlignLeft, I.AlignCenter, I.AlignRight, I.AlignJustify][
@@ -405,6 +401,39 @@ export function Ribbon({
                     (e.getAttributes(blockType).textAlign || "left") === a,
                   ),
                 )}
+          </div>
+          <div className="dockset">
+            {t(I.Search, "Find", () => command("Find and replace"))}
+            <details className="dockmore">
+              <summary aria-label="More formatting" title="More formatting">
+                <I.Ellipsis size={18} />
+              </summary>
+              <div>
+                {t(
+                  I.Strikethrough,
+                  "Strikethrough",
+                  () => c().toggleStrike().run(),
+                  e.isActive("strike"),
+                )}
+                {t(I.AArrowUp, "Increase font size", () =>
+                  c()
+                    .setFontSize(
+                      Math.min(144, (parseFloat(attrs.fontSize) || 12) + 1) + "pt",
+                    )
+                    .run(),
+                )}
+                {t(I.AArrowDown, "Decrease font size", () =>
+                  c()
+                    .setFontSize(
+                      Math.max(6, (parseFloat(attrs.fontSize) || 12) - 1) + "pt",
+                    )
+                    .run(),
+                )}
+                {t(I.RemoveFormatting, "Clear formatting", () =>
+                  c().unsetAllMarks().run(),
+                )}
+                {t(I.IndentDecrease, "Decrease indent", () => indent(-1))}
+                {t(I.IndentIncrease, "Increase indent", () => indent(1))}
                 {t(I.WrapText, "Cycle line spacing", () =>
                   c()
                     .setLineHeight(
@@ -416,47 +445,15 @@ export function Ribbon({
                     )
                     .run(),
                 )}
+                {t(I.Paintbrush, "Format painter", paint)}
+                {t(I.Scissors, "Cut", () => clipboard("cut"))}
+                {t(I.Copy, "Copy", () => clipboard("copy"))}
+                {t(I.Clipboard, "Paste", () => clipboard("paste"))}
+                {t(I.ClipboardType, "Paste without formatting", () => clipboard("plain"))}
+                {t(I.Pilcrow, "Formatting marks", toggleMarks, marks)}
               </div>
-            </div>
-          </Group>
-          <Group name="Styles">
-            <div className="stylegallery">
-              {["Normal", "Title", "Heading 1"].map((v) => (
-                <button
-                  className={type === v ? "selstyle" : ""}
-                  key={v}
-                  onMouseDown={(ev) => ev.preventDefault()}
-                  onClick={() => style(v)}
-                >
-                  <span className={"preview p" + v.split(" ")[0]}>Aa</span>
-                  {v}
-                </button>
-              ))}
-              <select
-                aria-label="More styles"
-                value=""
-                onChange={(ev) => style(ev.target.value)}
-              >
-                <option value="">⌄</option>
-                {[
-                  "Normal",
-                  "Title",
-                  "Subtitle",
-                  "Heading 1",
-                  "Heading 2",
-                  "Heading 3",
-                  "Quote",
-                  ...(doc.live ? [] : ["Save custom style"]),
-                  ...Object.keys(doc.settings.styles || {}),
-                ].map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
-            </div>
-          </Group>
-          <Group name="Editing">
-            {tile(I.Search, "Find", () => command("Find and replace"))}
-          </Group>
+            </details>
+          </div>
         </>
       ) : tab === "File" ? (
         <>
@@ -659,7 +656,7 @@ export function Ribbon({
             {t(I.PaintBucket, "Toggle shading", () =>
               block(
                 "backgroundColor",
-                e.getAttributes(blockType).backgroundColor ? "" : "#e2eeea",
+                e.getAttributes(blockType).backgroundColor ? "" : "#dee5f2",
               ),
             )}
             {t(I.PanelBottom, "Toggle bottom border", () =>
@@ -667,7 +664,7 @@ export function Ribbon({
                 "borderBottom",
                 e.getAttributes(blockType).borderBottom
                   ? ""
-                  : "1px solid #81958e",
+                  : "1px solid #7b869b",
               ),
             )}
           </Group>
@@ -807,7 +804,7 @@ export function Ribbon({
           </Group>
         )
       )}
-      {!doc.live && <RibbonExtras editor={e} tab={tab} doc={doc} update={update} notify={notify} command={command} setZoom={setZoom}/>}
+      {!dock && !doc.live && <RibbonExtras editor={e} tab={tab} doc={doc} update={update} notify={notify} command={command} setZoom={setZoom}/>}
     </div>
   );
 }

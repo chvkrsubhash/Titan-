@@ -55,7 +55,7 @@ test("import a generated Word file, add a PNG, and reopen document data", async 
   await expect(
     editor.locator("strong").filter({ hasText: "Formatted import" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Insert", exact: true }).click();
+  await page.getByRole("button", { name: "Add", exact: true }).click();
   await page.getByRole("button", { name: "Image", exact: true }).click();
   await page.getByLabel("Image file").setInputFiles({
     name: "pixel.png",

@@ -1,7 +1,7 @@
 export function LoadingScreen({ label = "Opening workspace…" }: { label?: string }) {
   return (
     <main role="status" className="titan-loading">
-      <img src="/titan-logo.png" alt="Titan" width="160" height="160" />
+      <img src="/titan.svg" alt="Titan" width="88" height="88" />
       <span>{label}</span>
     </main>
   );

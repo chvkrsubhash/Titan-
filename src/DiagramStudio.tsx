@@ -36,7 +36,7 @@ const DIAGRAM_PRESETS = [
 
 const CALLOUT_PRESETS = [
   { type: "info", title: "Information", icon: "ℹ️", border: "#2563eb", bg: "#eff6ff", text: "#1e40af" },
-  { type: "tip", title: "Pro Tip", icon: "💡", border: "#16a34a", bg: "#f0fdf4", text: "#166534" },
+  { type: "tip", title: "Pro Tip", icon: "💡", border: "#16a34a", bg: "#f2f5fb", text: "#174bab" },
   { type: "warning", title: "Caution", icon: "⚠️", border: "#d97706", bg: "#fffbeb", text: "#92400e" },
   { type: "danger", title: "Important Notice", icon: "🚨", border: "#dc2626", bg: "#fef2f2", text: "#991b1b" },
 ];
@@ -48,7 +48,7 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
   const [selectedPreset, setSelectedPreset] = useState(DIAGRAM_PRESETS[0]);
   const [nodesText, setNodesText] = useState(DIAGRAM_PRESETS[0].nodes.join("\n"));
   const [direction, setDirection] = useState<"LR" | "TD">("LR");
-  const [accentColor, setAccentColor] = useState("#246c53");
+  const [accentColor, setAccentColor] = useState("#1a53be");
 
   // Callout state
   const [calloutType, setCalloutType] = useState(CALLOUT_PRESETS[0]);
@@ -76,8 +76,8 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
       const boxH = 55;
 
       // Draw node box
-      svgContent += `<rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="8" fill="#f6faf8" stroke="${accentColor}" stroke-width="2" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.06))"/>`;
-      svgContent += `<text x="${x + boxW / 2}" y="${y + boxH / 2 + 5}" font-size="12" font-weight="600" fill="#1d3529" text-anchor="middle">${node.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</text>`;
+      svgContent += `<rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="8" fill="#f5f7fb" stroke="${accentColor}" stroke-width="2" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.06))"/>`;
+      svgContent += `<text x="${x + boxW / 2}" y="${y + boxH / 2 + 5}" font-size="12" font-weight="600" fill="#16233c" text-anchor="middle">${node.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</text>`;
 
       // Draw arrow to next node
       if (i < count - 1) {
@@ -134,9 +134,9 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
   };
 
   return (
-    <div className="diagram-studio-dialog" style={{ width: "100%", maxWidth: "680px", color: "#1f3328" }}>
+    <div className="diagram-studio-dialog" style={{ width: "100%", maxWidth: "680px", color: "#192439" }}>
       {/* Tabs */}
-      <div style={{ display: "flex", borderBottom: "2px solid #d4ded8", marginBottom: "16px", gap: "6px" }}>
+      <div style={{ display: "flex", borderBottom: "2px solid #d1d7e1", marginBottom: "16px", gap: "6px" }}>
         <button
           type="button"
           onClick={() => setActiveTab("diagram")}
@@ -145,9 +145,9 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
             fontWeight: 600,
             fontSize: "13px",
             border: "none",
-            borderBottom: activeTab === "diagram" ? "3px solid #23654d" : "3px solid transparent",
-            background: activeTab === "diagram" ? "#f0f5f2" : "transparent",
-            color: activeTab === "diagram" ? "#184534" : "#51665a",
+            borderBottom: activeTab === "diagram" ? "3px solid #1950b7" : "3px solid transparent",
+            background: activeTab === "diagram" ? "#eef1f7" : "transparent",
+            color: activeTab === "diagram" ? "#143f91" : "#4b566c",
             borderRadius: "4px 4px 0 0",
             cursor: "pointer",
           }}
@@ -162,9 +162,9 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
             fontWeight: 600,
             fontSize: "13px",
             border: "none",
-            borderBottom: activeTab === "callout" ? "3px solid #23654d" : "3px solid transparent",
-            background: activeTab === "callout" ? "#f0f5f2" : "transparent",
-            color: activeTab === "callout" ? "#184534" : "#51665a",
+            borderBottom: activeTab === "callout" ? "3px solid #1950b7" : "3px solid transparent",
+            background: activeTab === "callout" ? "#eef1f7" : "transparent",
+            color: activeTab === "callout" ? "#143f91" : "#4b566c",
             borderRadius: "4px 4px 0 0",
             cursor: "pointer",
           }}
@@ -177,7 +177,7 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
         <div>
           {/* Presets */}
           <div style={{ marginBottom: "12px" }}>
-            <span style={{ fontSize: "12px", fontWeight: 700, color: "#375043", display: "block", marginBottom: "6px" }}>
+            <span style={{ fontSize: "12px", fontWeight: 700, color: "#303e58", display: "block", marginBottom: "6px" }}>
               Diagram Templates:
             </span>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "8px" }}>
@@ -194,14 +194,14 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
                     style={{
                       textAlign: "left",
                       padding: "8px 10px",
-                      border: isCur ? "2px solid #23654d" : "1px solid #ccd7cf",
-                      background: isCur ? "#e2efe9" : "white",
+                      border: isCur ? "2px solid #1950b7" : "1px solid #c9cfda",
+                      background: isCur ? "#dee5f3" : "white",
                       borderRadius: "4px",
                       cursor: "pointer",
                     }}
                   >
                     <div style={{ fontWeight: 600, fontSize: "13px" }}>{p.title}</div>
-                    <div style={{ fontSize: "11px", color: "#61776b" }}>{p.desc}</div>
+                    <div style={{ fontSize: "11px", color: "#5a677e" }}>{p.desc}</div>
                   </button>
                 );
               })}
@@ -215,7 +215,7 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
               <select
                 value={direction}
                 onChange={(e) => setDirection(e.target.value as "LR" | "TD")}
-                style={{ padding: "4px 8px", border: "1px solid #bcc9c1", borderRadius: "4px", background: "white" }}
+                style={{ padding: "4px 8px", border: "1px solid #b8bfcd", borderRadius: "4px", background: "white" }}
               >
                 <option value="LR">Horizontal (Left to Right)</option>
                 <option value="TD">Vertical (Top to Bottom)</option>
@@ -244,7 +244,7 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
               style={{
                 width: "100%",
                 padding: "8px 10px",
-                border: "1px solid #bcc9c1",
+                border: "1px solid #b8bfcd",
                 borderRadius: "4px",
                 fontFamily: "inherit",
                 fontSize: "13px",
@@ -253,15 +253,15 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
           </label>
 
           {/* Live Diagram Preview */}
-          <div style={{ fontSize: "12px", fontWeight: 700, color: "#375043", marginBottom: "6px" }}>
+          <div style={{ fontSize: "12px", fontWeight: 700, color: "#303e58", marginBottom: "6px" }}>
             Live Diagram Preview:
           </div>
           <div
             style={{
               maxHeight: "180px",
               overflow: "auto",
-              background: "#fafcfb",
-              border: "1px solid #c9d7cf",
+              background: "#f9fbfd",
+              border: "1px solid #c5cddb",
               borderRadius: "6px",
               padding: "12px",
               display: "flex",
@@ -278,7 +278,7 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
             <button
               type="button"
               onClick={close}
-              style={{ padding: "7px 16px", border: "1px solid #bbc8c0", background: "white", borderRadius: "4px" }}
+              style={{ padding: "7px 16px", border: "1px solid #b7becc", background: "white", borderRadius: "4px" }}
             >
               Cancel
             </button>
@@ -287,7 +287,7 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
               onClick={handleInsertDiagram}
               style={{
                 padding: "7px 20px",
-                background: "#246c53",
+                background: "#1a53be",
                 color: "white",
                 fontWeight: 600,
                 borderRadius: "4px",
@@ -303,7 +303,7 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
         <div>
           {/* Callout Presets */}
           <div style={{ marginBottom: "14px" }}>
-            <span style={{ fontSize: "12px", fontWeight: 700, color: "#375043", display: "block", marginBottom: "6px" }}>
+            <span style={{ fontSize: "12px", fontWeight: 700, color: "#303e58", display: "block", marginBottom: "6px" }}>
               Callout Style:
             </span>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px" }}>
@@ -320,7 +320,7 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
                     style={{
                       textAlign: "center",
                       padding: "8px 6px",
-                      border: isCur ? `2px solid ${p.border}` : "1px solid #ccd7cf",
+                      border: isCur ? `2px solid ${p.border}` : "1px solid #c9cfda",
                       background: isCur ? p.bg : "white",
                       borderRadius: "4px",
                       cursor: "pointer",
@@ -342,7 +342,7 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
                 type="text"
                 value={calloutTitle}
                 onChange={(e) => setCalloutTitle(e.target.value)}
-                style={{ padding: "7px 10px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+                style={{ padding: "7px 10px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
               />
             </label>
             <label style={{ display: "grid", gap: "4px", fontSize: "12px", fontWeight: 600 }}>
@@ -351,13 +351,13 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
                 rows={3}
                 value={calloutBody}
                 onChange={(e) => setCalloutBody(e.target.value)}
-                style={{ padding: "7px 10px", border: "1px solid #bcc9c1", borderRadius: "4px", fontFamily: "inherit" }}
+                style={{ padding: "7px 10px", border: "1px solid #b8bfcd", borderRadius: "4px", fontFamily: "inherit" }}
               />
             </label>
           </div>
 
           {/* Live Callout Preview */}
-          <div style={{ fontSize: "12px", fontWeight: 700, color: "#375043", marginBottom: "6px" }}>
+          <div style={{ fontSize: "12px", fontWeight: 700, color: "#303e58", marginBottom: "6px" }}>
             Live Callout Preview:
           </div>
           <div
@@ -382,7 +382,7 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
             <button
               type="button"
               onClick={close}
-              style={{ padding: "7px 16px", border: "1px solid #bbc8c0", background: "white", borderRadius: "4px" }}
+              style={{ padding: "7px 16px", border: "1px solid #b7becc", background: "white", borderRadius: "4px" }}
             >
               Cancel
             </button>
@@ -391,7 +391,7 @@ export function DiagramStudio({ editor, close, notify }: DiagramStudioProps) {
               onClick={handleInsertCallout}
               style={{
                 padding: "7px 20px",
-                background: "#246c53",
+                background: "#1a53be",
                 color: "white",
                 fontWeight: 600,
                 borderRadius: "4px",

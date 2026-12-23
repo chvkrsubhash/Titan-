@@ -33,12 +33,15 @@ export async function wordExport(doc: Doc, format: "docx" | "pdf" = "docx") {
     !res.headers
       .get("Content-Type")
       ?.includes(format === "docx" ? "wordprocessingml" : "application/pdf")
-  )
+  ) {
+    if (res.status === 429 || res.status === 422)
+      throw Error((await res.json().catch(() => ({}))).detail || "Export is busy. Try again shortly.");
     throw Error(
       format === "docx"
         ? "Word export requires the FastAPI document service."
         : "PDF download requires a signed-in account and the print service. Browser Print also supports Save as PDF.",
     );
+  }
   const url = URL.createObjectURL(await res.blob()),
     a = document.createElement("a");
   a.href = url;

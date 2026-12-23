@@ -1,16 +1,16 @@
 import hashlib
 import hmac
 import json
+import logging
 import os
 import secrets
-from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from threading import Lock
-from time import monotonic
 
 from fastapi import Cookie, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from backend.limits import BodyLimit
+from backend.throttle import attempts, forget, limit, limit_visitor  # noqa: F401
 from pydantic import BaseModel, Field, field_validator
 from pymongo import MongoClient, ReturnDocument
 from pymongo.errors import DuplicateKeyError, PyMongoError
@@ -28,19 +28,44 @@ app.add_middleware(
 )
 app.add_middleware(BodyLimit)
 client = None
-attempts = defaultdict(deque)
 lock = Lock()
+logger = logging.getLogger("titan")
+KEEP_RECENT = 20
+KEEP_TOTAL = 50
+
+
+def ensure_indexes(database):
+    """Lookups the app makes on every visit. Safe to run on each start."""
+    for collection, keys, options in (
+        ("documents", [("owner", 1), ("updated", -1)], {}),
+        ("document_permissions", [("email", 1)], {}),
+        ("document_permissions", [("doc", 1)], {}),
+        ("document_revisions", [("doc_id", 1), ("snapshot.revision", -1)], {}),
+        ("comments", [("doc", 1)], {}),
+        ("folders", [("owner", 1), ("name", 1)], {}),
+        ("sessions", [("expires", 1)], {"expireAfterSeconds": 0}),
+        ("sessions", [("user", 1)], {}),
+    ):
+        try:
+            database[collection].create_index(keys, **options)
+        except PyMongoError as error:
+            logger.warning("Index on %s skipped: %s", collection, error)
 
 
 def db():
     global client
+    name = os.getenv("MONGODB_DATABASE", "akasha_docs")
     if client is None:
-        client = MongoClient(
-            os.getenv("MONGODB_URI", "mongodb://127.0.0.1:27017"),
-            serverSelectionTimeoutMS=5000,
-            tz_aware=True,
-        )
-    return client[os.getenv("MONGODB_DATABASE", "akasha_docs")]
+        with lock:
+            if client is None:
+                opened = MongoClient(
+                    os.getenv("MONGODB_URI", "mongodb://127.0.0.1:27017"),
+                    serverSelectionTimeoutMS=5000,
+                    tz_aware=True,
+                )
+                ensure_indexes(opened[name])
+                client = opened
+    return client[name]
 
 
 @app.middleware("http")
@@ -94,17 +119,6 @@ class Credentials(BaseModel):
     password: str = Field(min_length=10, max_length=256)
 
 
-def throttle(request):
-    key = request.client.host if request.client else "local"
-    with lock:
-        bucket = attempts[key]
-        while bucket and bucket[0] < monotonic() - 300:
-            bucket.popleft()
-        if len(bucket) >= 20:
-            raise HTTPException(429, "Try again in five minutes")
-        bucket.append(monotonic())
-
-
 def password_hash(password, salt):
     return hashlib.scrypt(
         password.encode(), salt=salt, n=2**15, r=8, p=1, maxmem=64 * 1024 * 1024
@@ -119,7 +133,7 @@ def authenticate(
     response: Response,
     database=Depends(db),
 ):
-    throttle(request)
+    limit_visitor(request, "sign-in", 20)
     email = body.email.strip().lower()
     if action == "register":
         salt = secrets.token_bytes(16)
@@ -134,16 +148,18 @@ def authenticate(
         except DuplicateKeyError:
             raise HTTPException(409, "Email already registered")
     elif action == "login":
+        # Guesses on one account count together, wherever they come from.
+        limit("account:" + email, 10)
         row = database.users.find_one({"_id": email})
         candidate = password_hash(
             body.password, bytes.fromhex(row["salt"]) if row else bytes(16)
         )
         if not row or not hmac.compare_digest(candidate, row["hash"]):
             raise HTTPException(401, "Incorrect email or password")
+        forget("account:" + email)
     else:
         raise HTTPException(404)
     token = secrets.token_urlsafe(32)
-    database.sessions.create_index("expires", expireAfterSeconds=0)
     database.sessions.insert_one(
         {"_id": digest(token), "user": email, "expires": now() + timedelta(days=7)}
     )
@@ -170,6 +186,35 @@ def logout(
 ):
     database.sessions.delete_one({"_id": digest(session or "")})
     response.delete_cookie("session", path="/api")
+    return {"ok": True}
+
+
+class PasswordChange(BaseModel):
+    current: str = Field(min_length=1, max_length=256)
+    new: str = Field(min_length=10, max_length=256)
+
+
+@app.post("/api/account/password")
+def change_password(
+    body: PasswordChange,
+    session: str | None = Cookie(None),
+    email=Depends(user),
+    database=Depends(db),
+):
+    limit("account:" + email, 10)
+    row = database.users.find_one({"_id": email})
+    if not row or not hmac.compare_digest(
+        password_hash(body.current, bytes.fromhex(row["salt"])), row["hash"]
+    ):
+        raise HTTPException(422, "Your current password is not correct")
+    salt = secrets.token_bytes(16)
+    database.users.update_one(
+        {"_id": email},
+        {"$set": {"salt": salt.hex(), "hash": password_hash(body.new, salt)}},
+    )
+    # Sign out every other device.
+    database.sessions.delete_many({"user": email, "_id": {"$ne": digest(session)}})
+    forget("account:" + email)
     return {"ok": True}
 
 
@@ -224,7 +269,45 @@ def validated(body):
     if len(json.dumps(data).encode()) > 4_500_000:
         raise HTTPException(413, "Document too large")
     data["updated"] = now().isoformat()
+    data["excerpt"] = excerpt(data["content"])
     return data
+
+
+def excerpt(content, most=220):
+    """First words after the title, shown on the document card."""
+    blocks = content.get("content") or []
+    if blocks and blocks[0].get("type") == "heading":
+        blocks = blocks[1:]
+    text = ""
+    stack = list(reversed(blocks))
+    while stack and len(text) < most:
+        node = stack.pop()
+        if node is None:
+            text += "\n"
+            continue
+        if node.get("type") == "text":
+            text += node.get("text", "")
+        if node.get("type") in ("paragraph", "heading"):
+            stack.append(None)
+        stack.extend(reversed(node.get("content") or []))
+    return text.strip()[:most]
+
+
+def trim_history(database, doc_id):
+    """Keep the newest saves, then one for every ten minutes, 50 in all."""
+    rows = database.document_revisions.find(
+        {"doc_id": doc_id}, {"snapshot.updated": 1}
+    ).sort("snapshot.revision", -1)
+    kept, seen, extra = 0, set(), []
+    for index, row in enumerate(rows):
+        slot = str(row.get("snapshot", {}).get("updated", row["_id"]))[:15]
+        if kept < KEEP_TOTAL and (index < KEEP_RECENT or slot not in seen):
+            kept += 1
+        else:
+            extra.append(row["_id"])
+        seen.add(slot)
+    if extra:
+        database.document_revisions.delete_many({"_id": {"$in": extra}})
 
 
 @app.get("/api/documents")
@@ -241,10 +324,17 @@ def documents(email=Depends(user), database=Depends(db)):
                     {"_id": {"$in": list(grants)}, "live": True, "deleted": False},
                 ]
             },
-            {"_id": 0, "crdt": 0},
+            {"_id": 0, "crdt": 0, "content": 0},
         ).sort("updated", -1)
     )
     for row in rows:
+        if "excerpt" not in row:
+            # Saved before cards had previews. Work it out once.
+            full = database.documents.find_one({"_id": row["id"]}, {"content": 1})
+            row["excerpt"] = excerpt((full or {}).get("content") or {})
+            database.documents.update_one(
+                {"_id": row["id"]}, {"$set": {"excerpt": row["excerpt"]}}
+            )
         row["role"] = "owner" if row["owner"] == email else grants[row["id"]]
     return rows
 
@@ -324,16 +414,55 @@ def save(doc_id: str, body: Document, email=Depends(user), database=Depends(db))
     if not result:
         raise HTTPException(409, "A newer revision exists")
     result.pop("_id")
-    database.audit_logs.insert_one(
-        {
-            "user": email,
-            "doc": doc_id,
-            "action": "save",
-            "revision": result["revision"],
-            "at": now(),
-        }
-    )
+    trim_history(database, doc_id)
+    if result["deleted"] != old.get("deleted", False):
+        database.audit_logs.insert_one(
+            {
+                "user": email,
+                "doc": doc_id,
+                "action": "trash" if result["deleted"] else "restore",
+                "at": now(),
+            }
+        )
     return result
+
+
+def erase(database, email, doc_ids):
+    """Remove documents that are already in the owner's trash, with their history."""
+    found = [
+        row["_id"]
+        for row in database.documents.find(
+            {"_id": {"$in": doc_ids}, "owner": email, "deleted": True}, {"_id": 1}
+        )
+    ]
+    if found:
+        database.documents.delete_many(
+            {"_id": {"$in": found}, "owner": email, "deleted": True}
+        )
+        database.document_revisions.delete_many({"doc_id": {"$in": found}})
+        for name in ("document_permissions", "comments", "collaboration_sessions"):
+            database[name].delete_many({"doc": {"$in": found}})
+        database.audit_logs.insert_many(
+            {"user": email, "doc": doc_id, "action": "delete", "at": now()}
+            for doc_id in found
+        )
+    return len(found)
+
+
+@app.delete("/api/trash")
+def empty_trash(email=Depends(user), database=Depends(db)):
+    ids = [
+        row["_id"]
+        for row in database.documents.find({"owner": email, "deleted": True}, {"_id": 1})
+    ]
+    return {"deleted": erase(database, email, ids)}
+
+
+@app.delete("/api/documents/{doc_id}")
+def delete_forever(doc_id: str, email=Depends(user), database=Depends(db)):
+    if not erase(database, email, [doc_id]):
+        raise HTTPException(404, "Move the document to trash first")
+    return {"deleted": 1}
 
 
 @app.get("/api/documents/{doc_id}/versions")
@@ -349,13 +478,14 @@ def versions(doc_id: str, email=Depends(user), database=Depends(db)):
 
 
 @app.post("/api/export/docx")
-def export_docx(body: Document):
+def export_docx(body: Document, request: Request):
+    limit_visitor(request, "word-export", 20)
     from backend.export import build_docx
 
     validated(body)
     try:
         binary = build_docx(body)
-    except (ValueError, TypeError, KeyError, IndexError) as exc:
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError) as exc:
         raise HTTPException(422, "Unsupported document structure") from exc
     return Response(
         binary,
@@ -372,8 +502,13 @@ app.include_router(live_router)
 def export_pdf(body: Document, email=Depends(user)):
     from backend.pdf_export import pdf_bytes
 
+    limit("pdf-export:" + email, 20)
     validated(body)
-    return Response(pdf_bytes(body), media_type="application/pdf")
+    try:
+        binary = pdf_bytes(body)
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError) as exc:
+        raise HTTPException(422, "Unsupported document structure") from exc
+    return Response(binary, media_type="application/pdf")
 
 
 class Folder(BaseModel):

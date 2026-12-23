@@ -28,7 +28,7 @@ test("edit, format, undo, reload, and insert a table", async ({ page }) => {
   await expect(editor).toContainText("Verified text");
   await editor.click();
   await page.keyboard.press("Control+End");
-  await page.getByRole("button", { name: "Insert", exact: true }).click();
+  await page.getByRole("button", { name: "Add", exact: true }).click();
   await page.getByRole("button", { name: "Table", exact: true }).click();
   await page.getByLabel("Rows", { exact: true }).fill("40");
   await page.getByRole("button", { name: "Apply", exact: true }).click();

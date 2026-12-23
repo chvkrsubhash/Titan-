@@ -328,13 +328,13 @@ export function SymbolsDialog({
       {/* Top Search & Filter Bar */}
       <div style={{ display: "flex", gap: "10px", alignItems: "center", marginBottom: "14px", flexWrap: "wrap" }}>
         <div style={{ flex: 1, minWidth: "180px" }}>
-          <label style={{ fontSize: "12px", color: "#4d6054", fontWeight: 600, display: "block", marginBottom: "4px" }}>
+          <label style={{ fontSize: "12px", color: "#475266", fontWeight: 600, display: "block", marginBottom: "4px" }}>
             Subset / Category
           </label>
           <select
             value={selectedCat}
             onChange={(e) => setSelectedCat(e.target.value)}
-            style={{ width: "100%", padding: "7px 10px", border: "1px solid #bcc9c1", background: "white", borderRadius: "4px" }}
+            style={{ width: "100%", padding: "7px 10px", border: "1px solid #b8bfcd", background: "white", borderRadius: "4px" }}
           >
             {SYMBOL_CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -345,7 +345,7 @@ export function SymbolsDialog({
         </div>
 
         <div style={{ flex: 1.5, minWidth: "200px" }}>
-          <label style={{ fontSize: "12px", color: "#4d6054", fontWeight: 600, display: "block", marginBottom: "4px" }}>
+          <label style={{ fontSize: "12px", color: "#475266", fontWeight: 600, display: "block", marginBottom: "4px" }}>
             Search symbols
           </label>
           <input
@@ -353,7 +353,7 @@ export function SymbolsDialog({
             placeholder="Search by name or character (e.g. euro, delta, arrow)..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            style={{ width: "100%", padding: "7px 10px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+            style={{ width: "100%", padding: "7px 10px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
           />
         </div>
       </div>
@@ -366,7 +366,7 @@ export function SymbolsDialog({
           gap: "4px",
           height: "240px",
           overflowY: "auto",
-          border: "1px solid #c9d5cd",
+          border: "1px solid #c5ccd9",
           borderRadius: "4px",
           padding: "8px",
           background: "white",
@@ -387,8 +387,8 @@ export function SymbolsDialog({
                 justifyContent: "center",
                 height: "40px",
                 fontSize: "20px",
-                border: isSelected ? "2px solid #23654d" : "1px solid #e1e8e3",
-                background: isSelected ? "#e2efe9" : "transparent",
+                border: isSelected ? "2px solid #1950b7" : "1px solid #dfe3ea",
+                background: isSelected ? "#dee5f3" : "transparent",
                 borderRadius: "3px",
                 cursor: "pointer",
                 transition: "all 0.08s ease",
@@ -399,7 +399,7 @@ export function SymbolsDialog({
           );
         })}
         {filtered.length === 0 && (
-          <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "30px", color: "#74867d" }}>
+          <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "30px", color: "#6f798b" }}>
             No symbols match your search.
           </div>
         )}
@@ -414,8 +414,8 @@ export function SymbolsDialog({
           gap: "12px",
           marginTop: "12px",
           padding: "10px 14px",
-          background: "#f4f7f5",
-          border: "1px solid #d5ded8",
+          background: "#f3f5f8",
+          border: "1px solid #d2d7e1",
           borderRadius: "4px",
         }}
       >
@@ -429,7 +429,7 @@ export function SymbolsDialog({
               justifyContent: "center",
               fontSize: "28px",
               background: "white",
-              border: "1px solid #c1cec5",
+              border: "1px solid #bdc4d2",
               borderRadius: "4px",
               boxShadow: "inset 0 1px 3px rgba(0,0,0,0.06)",
             }}
@@ -437,8 +437,8 @@ export function SymbolsDialog({
             {selected.char}
           </div>
           <div>
-            <div style={{ fontWeight: 600, fontSize: "14px", color: "#1e3328" }}>{selected.name}</div>
-            <div style={{ fontSize: "12px", color: "#596f63", marginTop: "2px" }}>
+            <div style={{ fontWeight: 600, fontSize: "14px", color: "#182339" }}>{selected.name}</div>
+            <div style={{ fontSize: "12px", color: "#525f76", marginTop: "2px" }}>
               Unicode: <strong>{getUnicodeHex(selected.char)}</strong> · HTML Entity: <strong>{getDecCode(selected.char)}</strong> · Category: {selected.cat}
             </div>
           </div>
@@ -448,7 +448,7 @@ export function SymbolsDialog({
           type="button"
           onClick={() => insertSymbol(selected.char, selected)}
           style={{
-            background: "#246c53",
+            background: "#1a53be",
             color: "white",
             padding: "8px 18px",
             fontWeight: 600,
@@ -464,7 +464,7 @@ export function SymbolsDialog({
 
       {/* Recently Used Symbols Row */}
       <div style={{ marginTop: "12px" }}>
-        <div style={{ fontSize: "12px", fontWeight: 600, color: "#465d50", marginBottom: "6px" }}>
+        <div style={{ fontSize: "12px", fontWeight: 600, color: "#3f4c64", marginBottom: "6px" }}>
           Recently used symbols:
         </div>
         <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", alignItems: "center" }}>
@@ -485,7 +485,7 @@ export function SymbolsDialog({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                border: "1px solid #ccd7cf",
+                border: "1px solid #c9cfda",
                 background: "white",
                 borderRadius: "3px",
               }}
@@ -497,16 +497,16 @@ export function SymbolsDialog({
       </div>
 
       {/* Footer controls */}
-      <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px", marginTop: "16px", borderTop: "1px solid #e1e7e3", paddingTop: "12px" }}>
+      <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px", marginTop: "16px", borderTop: "1px solid #dfe3e9", paddingTop: "12px" }}>
         <button
           type="button"
           onClick={close}
           style={{
             padding: "7px 16px",
-            border: "1px solid #bbc8c0",
+            border: "1px solid #b7becc",
             background: "white",
             borderRadius: "4px",
-            color: "#283e33",
+            color: "#212e45",
           }}
         >
           Close

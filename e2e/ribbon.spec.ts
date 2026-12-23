@@ -6,13 +6,13 @@ test("design persists and a mail merge previews and produces personalized letter
   await page.goto(process.env.TEST_URL || "http://127.0.0.1:5173");
   const doc = page.getByRole("textbox", { name: "Document content" });
   await expect(doc).toBeVisible();
-  await page.getByRole("button", { name: "Design", exact: true }).click();
+  await page.getByRole("button", { name: "Style", exact: true }).click();
   await page.getByLabel("Document theme").selectOption("Modern");
   await expect(page.locator(".paper")).toHaveCSS("--doc-heading", "Arial");
   await doc.click();
   await page.keyboard.press("Control+a");
   await page.keyboard.insertText("Dear {{Name}}");
-  await page.getByRole("button", { name: "Mailings", exact: true }).click();
+  await page.getByRole("button", { name: "Letters", exact: true }).click();
   await page.getByRole("button", { name: "Recipients", exact: true }).click();
   await page
     .getByLabel("Recipient CSV with column headings")

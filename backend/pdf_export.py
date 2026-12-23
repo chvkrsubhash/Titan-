@@ -1,11 +1,13 @@
 """Render escaped structured content in an isolated, network-disabled print context."""
 
+import logging
 import os
 import re
 from html import escape
 from pathlib import Path
 from threading import BoundedSemaphore
 from fastapi import HTTPException
+from playwright.sync_api import Error as BrowserError
 from playwright.sync_api import sync_playwright
 
 slots = BoundedSemaphore(2)
@@ -112,7 +114,7 @@ def html_document(content):
 
     body = render(content)
     return (
-        '<!doctype html><meta charset="utf-8"><style>body{font:12pt/1.5 Arial,sans-serif;color:#303d35}h1,h2,h3{font-family:Georgia,serif;color:#244e40;break-after:avoid}h1{font-size:32pt}p{margin:0 0 9pt;white-space:pre-wrap}table{width:100%;border-collapse:collapse}td,th,aside{border:1px solid #acbcb1;padding:5px}tr{break-inside:avoid}img{max-width:100%}</style>'
+        '<!doctype html><meta charset="utf-8"><style>body{font:12pt/1.5 Arial,sans-serif;color:#243044}h1,h2,h3{font-family:Arial,sans-serif;color:#12306e;break-after:avoid}h1{font-size:32pt}p{margin:0 0 9pt;white-space:pre-wrap}table{width:100%;border-collapse:collapse}td,th,aside{border:1px solid #b6c3d8;padding:5px}tr{break-inside:avoid}img{max-width:100%}</style>'
         + body.replace(
             "<!--contents-->",
             "<nav><b>Contents</b><ol>"
@@ -169,5 +171,8 @@ def pdf_bytes(data):
                 )
             finally:
                 browser.close()
+    except BrowserError as error:
+        logging.getLogger("titan").error("PDF export failed: %s", error)
+        raise HTTPException(503, "PDF export is unavailable. Use Print instead.") from error
     finally:
         slots.release()

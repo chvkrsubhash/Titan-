@@ -21,12 +21,12 @@ For separate services, configure the environment shown in [.env.example](.env.ex
 
 ## Working with documents
 
-- **Edit and navigate.** Select text, use the Home ribbon, or move between headings in Navigation. Layout changes page dimensions, orientation, margins and background. View controls the ruler, zoom, formatting marks and full screen.
+- **Edit and navigate.** Select text, use the formatting bar, or move between headings in On this page. Page changes page dimensions, orientation, margins and background. View controls the ruler, zoom, formatting marks and full screen.
 - **Save and recover.** A pause in typing triggers a save. Local saves commit the document and its prior revision in one IndexedDB transaction. Account saves compare revisions in MongoDB. A stale tab offers **Save a copy**. Reopening a tab with an interrupted draft offers recovery.
 - **Import and export.** File → Import file inserts DOCX, HTML or TXT at the selection. The backend produces DOCX and signed-in PDF exports. HTML, TXT and browser printing run entirely in the browser.
 - **Review.** Select a passage and open Comments. Review includes find and replace, statistics, revision comparison and restore. Restoring creates a new save.
 - **Collaborate.** Open an account document, choose Share, then Enable live editing. Grant access to another registered email address and send the document link. The recipient signs in using the account that received access. Shared documents use Yjs updates, server acknowledgements, live carets and comments anchored to relative positions. Owners can change or revoke permissions.
-- **Manage.** The library provides search, sort, favorites, folders, grid/list views, trash and restore. File → Save as creates a second document.
+- **Manage.** The library provides search, sort, favorites, folders, grid/list views, trash, restore and permanent deletion. Account documents keep up to 50 earlier saves: the newest 20, then one for every ten minutes. File → Save as creates a second document.
 
 ## Deployment
 
@@ -34,7 +34,8 @@ For separate services, configure the environment shown in [.env.example](.env.ex
 2. Deploy this repository as a Python web service. Use `pip install -r backend/requirements.txt` for the build and `uvicorn backend.main:app --host 0.0.0.0 --port $PORT --workers 1 --ws-max-size 5000000` to start. Use a Chromium-capable image or install Chromium and its OS dependencies for PDF export. The collaboration broadcaster currently operates in one worker. [Render FastAPI deployment](https://render.com/docs/deploy-fastapi) · [WebSocket hosting](https://render.com/docs/websocket)
 3. Create a Cloudflare Pages project. Set Node.js to 24, build with `npm run build`, and publish `dist`. Set `MONGOMS_DISABLE_POSTINSTALL=1` in hosted build environments that use Atlas. Set the Pages runtime binding `API_ORIGIN` to the backend HTTPS origin. The included Pages Worker proxies API requests and WebSocket upgrades on the frontend origin. [Cloudflare Pages advanced mode](https://developers.cloudflare.com/pages/functions/advanced-mode/)
 4. On the backend, set `COOKIE_SECURE=1` and `APP_ORIGINS` to the exact frontend HTTPS origin. Use separate credentials and databases for development and deployment. Verify sign-in, two-account edits after reload, revocation and both export formats on the deployed URLs.
-5. A free Render instance can spin down during inactivity. Confirm capacity and service requirements before storing production documents. [Render free instance behavior](https://render.com/docs/free)
+5. Create one long random text and set it as `PROXY_SECRET` on both the backend and Cloudflare Pages. Sign-in limits then apply to each visitor. Without it, visitors behind the proxy share one larger limit.
+6. A free Render instance can spin down during inactivity. Confirm capacity and service requirements before storing production documents. [Render free instance behavior](https://render.com/docs/free)
 
 ## API and storage
 
@@ -43,7 +44,8 @@ FastAPI serves interactive documentation at [/docs](http://127.0.0.1:8000/docs) 
 | Resource | Operations |
 | --- | --- |
 | `/api/auth/register`, `/api/auth/login`, `/api/me`, `/api/session` | Create an account, sign in, inspect identity, sign out |
-| `/api/documents`, `/api/documents/{id}` | List accessible documents, create, retrieve, rename, save, move, trash and restore |
+| `/api/documents`, `/api/documents/{id}` | List accessible documents, create, retrieve, rename, save, move, trash, restore, and permanently delete from trash |
+| `/api/trash`, `/api/account/password` | Empty the trash, change the password |
 | `/api/documents/{id}/versions` | Retrieve previous private saves |
 | `/api/folders`, `/api/templates` | List or create folders and retrieve editable built-in templates |
 | `/api/documents/{id}/live`, `/access`, `/access/{email}` under the document | Enable a CRDT session, manage permissions, revoke access |

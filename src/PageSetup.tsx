@@ -152,9 +152,9 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
   }, [width, height, top, bottom, left, right, gutter, orientation]);
 
   return (
-    <div className="pagesetup-dialog" style={{ width: "100%", maxWidth: "720px", color: "#1f3328" }}>
+    <div className="pagesetup-dialog" style={{ width: "100%", maxWidth: "720px", color: "#192439" }}>
       {/* Tabs */}
-      <div style={{ display: "flex", borderBottom: "2px solid #d4ded7", marginBottom: "16px", gap: "6px" }}>
+      <div style={{ display: "flex", borderBottom: "2px solid #d1d7e1", marginBottom: "16px", gap: "6px" }}>
         {(["margins", "paper", "columns"] as const).map((tab) => (
           <button
             key={tab}
@@ -165,9 +165,9 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
               fontWeight: 600,
               fontSize: "13px",
               border: "none",
-              borderBottom: activeTab === tab ? "3px solid #23654d" : "3px solid transparent",
-              background: activeTab === tab ? "#f0f5f2" : "transparent",
-              color: activeTab === tab ? "#184534" : "#51665a",
+              borderBottom: activeTab === tab ? "3px solid #1950b7" : "3px solid transparent",
+              background: activeTab === tab ? "#eef1f7" : "transparent",
+              color: activeTab === tab ? "#143f91" : "#4b566c",
               borderRadius: "4px 4px 0 0",
               cursor: "pointer",
               textTransform: "capitalize",
@@ -185,7 +185,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
             <div>
               {/* Presets */}
               <div style={{ marginBottom: "14px" }}>
-                <span style={{ fontSize: "12px", fontWeight: 700, color: "#375043", display: "block", marginBottom: "6px" }}>
+                <span style={{ fontSize: "12px", fontWeight: 700, color: "#303e58", display: "block", marginBottom: "6px" }}>
                   Margin Presets:
                 </span>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "8px" }}>
@@ -200,14 +200,14 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                         style={{
                           textAlign: "left",
                           padding: "8px 10px",
-                          border: isCur ? "2px solid #23654d" : "1px solid #ccd7cf",
-                          background: isCur ? "#e2efe9" : "white",
+                          border: isCur ? "2px solid #1950b7" : "1px solid #c9cfda",
+                          background: isCur ? "#dee5f3" : "white",
                           borderRadius: "4px",
                           cursor: "pointer",
                         }}
                       >
                         <div style={{ fontWeight: 600, fontSize: "13px" }}>{p.name}</div>
-                        <div style={{ fontSize: "11px", color: "#61776b" }}>{p.desc}</div>
+                        <div style={{ fontSize: "11px", color: "#5a677e" }}>{p.desc}</div>
                       </button>
                     );
                   })}
@@ -215,7 +215,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
               </div>
 
               {/* Custom Margins Input */}
-              <div style={{ fontSize: "12px", fontWeight: 700, color: "#375043", marginBottom: "8px" }}>
+              <div style={{ fontSize: "12px", fontWeight: 700, color: "#303e58", marginBottom: "8px" }}>
                 Custom Margins (mm):
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "14px" }}>
@@ -228,7 +228,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                     step="0.1"
                     value={top}
                     onChange={(e) => setTop(parseFloat(e.target.value) || 0)}
-                    style={{ padding: "6px 8px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+                    style={{ padding: "6px 8px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
                   />
                 </label>
                 <label style={{ display: "grid", gap: "3px", fontSize: "12px", fontWeight: 600 }}>
@@ -240,7 +240,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                     step="0.1"
                     value={bottom}
                     onChange={(e) => setBottom(parseFloat(e.target.value) || 0)}
-                    style={{ padding: "6px 8px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+                    style={{ padding: "6px 8px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
                   />
                 </label>
                 <label style={{ display: "grid", gap: "3px", fontSize: "12px", fontWeight: 600 }}>
@@ -252,7 +252,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                     step="0.1"
                     value={left}
                     onChange={(e) => setLeft(parseFloat(e.target.value) || 0)}
-                    style={{ padding: "6px 8px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+                    style={{ padding: "6px 8px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
                   />
                 </label>
                 <label style={{ display: "grid", gap: "3px", fontSize: "12px", fontWeight: 600 }}>
@@ -264,7 +264,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                     step="0.1"
                     value={right}
                     onChange={(e) => setRight(parseFloat(e.target.value) || 0)}
-                    style={{ padding: "6px 8px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+                    style={{ padding: "6px 8px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
                   />
                 </label>
                 <label style={{ display: "grid", gap: "3px", fontSize: "12px", fontWeight: 600, gridColumn: "1 / -1" }}>
@@ -276,13 +276,13 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                     step="0.1"
                     value={gutter}
                     onChange={(e) => setGutter(parseFloat(e.target.value) || 0)}
-                    style={{ padding: "6px 8px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+                    style={{ padding: "6px 8px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
                   />
                 </label>
               </div>
 
               {/* Orientation */}
-              <div style={{ fontSize: "12px", fontWeight: 700, color: "#375043", marginBottom: "6px" }}>
+              <div style={{ fontSize: "12px", fontWeight: 700, color: "#303e58", marginBottom: "6px" }}>
                 Orientation:
               </div>
               <div style={{ display: "flex", gap: "10px" }}>
@@ -295,8 +295,8 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                     alignItems: "center",
                     gap: "8px",
                     padding: "8px 12px",
-                    border: orientation === "portrait" ? "2px solid #23654d" : "1px solid #ccd7cf",
-                    background: orientation === "portrait" ? "#e2efe9" : "white",
+                    border: orientation === "portrait" ? "2px solid #1950b7" : "1px solid #c9cfda",
+                    background: orientation === "portrait" ? "#dee5f3" : "white",
                     borderRadius: "4px",
                     cursor: "pointer",
                   }}
@@ -312,7 +312,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                   />
                   <div style={{ textAlign: "left" }}>
                     <div style={{ fontWeight: 600, fontSize: "13px" }}>Portrait</div>
-                    <div style={{ fontSize: "11px", color: "#61776b" }}>Tall format</div>
+                    <div style={{ fontSize: "11px", color: "#5a677e" }}>Tall format</div>
                   </div>
                 </button>
 
@@ -325,8 +325,8 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                     alignItems: "center",
                     gap: "8px",
                     padding: "8px 12px",
-                    border: orientation === "landscape" ? "2px solid #23654d" : "1px solid #ccd7cf",
-                    background: orientation === "landscape" ? "#e2efe9" : "white",
+                    border: orientation === "landscape" ? "2px solid #1950b7" : "1px solid #c9cfda",
+                    background: orientation === "landscape" ? "#dee5f3" : "white",
                     borderRadius: "4px",
                     cursor: "pointer",
                   }}
@@ -342,7 +342,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                   />
                   <div style={{ textAlign: "left" }}>
                     <div style={{ fontWeight: 600, fontSize: "13px" }}>Landscape</div>
-                    <div style={{ fontSize: "11px", color: "#61776b" }}>Wide format</div>
+                    <div style={{ fontSize: "11px", color: "#5a677e" }}>Wide format</div>
                   </div>
                 </button>
               </div>
@@ -351,7 +351,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
 
           {activeTab === "paper" && (
             <div>
-              <div style={{ fontSize: "12px", fontWeight: 700, color: "#375043", marginBottom: "6px" }}>
+              <div style={{ fontSize: "12px", fontWeight: 700, color: "#303e58", marginBottom: "6px" }}>
                 Standard Paper Sizes:
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginBottom: "16px" }}>
@@ -365,20 +365,20 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                       style={{
                         textAlign: "left",
                         padding: "8px 10px",
-                        border: isCur ? "2px solid #23654d" : "1px solid #ccd7cf",
-                        background: isCur ? "#e2efe9" : "white",
+                        border: isCur ? "2px solid #1950b7" : "1px solid #c9cfda",
+                        background: isCur ? "#dee5f3" : "white",
                         borderRadius: "4px",
                         cursor: "pointer",
                       }}
                     >
                       <div style={{ fontWeight: 600, fontSize: "13px" }}>{p.name}</div>
-                      <div style={{ fontSize: "11px", color: "#61776b" }}>{p.desc}</div>
+                      <div style={{ fontSize: "11px", color: "#5a677e" }}>{p.desc}</div>
                     </button>
                   );
                 })}
               </div>
 
-              <div style={{ fontSize: "12px", fontWeight: 700, color: "#375043", marginBottom: "8px" }}>
+              <div style={{ fontSize: "12px", fontWeight: 700, color: "#303e58", marginBottom: "8px" }}>
                 Custom Dimensions:
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
@@ -393,7 +393,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                       setWidth(parseFloat(e.target.value) || 0);
                       setPaperName("Custom");
                     }}
-                    style={{ padding: "6px 8px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+                    style={{ padding: "6px 8px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
                   />
                 </label>
                 <label style={{ display: "grid", gap: "3px", fontSize: "12px", fontWeight: 600 }}>
@@ -407,7 +407,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                       setHeight(parseFloat(e.target.value) || 0);
                       setPaperName("Custom");
                     }}
-                    style={{ padding: "6px 8px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+                    style={{ padding: "6px 8px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
                   />
                 </label>
               </div>
@@ -416,7 +416,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
 
           {activeTab === "columns" && (
             <div>
-              <div style={{ fontSize: "12px", fontWeight: 700, color: "#375043", marginBottom: "6px" }}>
+              <div style={{ fontSize: "12px", fontWeight: 700, color: "#303e58", marginBottom: "6px" }}>
                 Columns Presets:
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", marginBottom: "16px" }}>
@@ -430,8 +430,8 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                       style={{
                         textAlign: "center",
                         padding: "10px 8px",
-                        border: isCur ? "2px solid #23654d" : "1px solid #ccd7cf",
-                        background: isCur ? "#e2efe9" : "white",
+                        border: isCur ? "2px solid #1950b7" : "1px solid #c9cfda",
+                        background: isCur ? "#dee5f3" : "white",
                         borderRadius: "4px",
                         cursor: "pointer",
                       }}
@@ -447,31 +447,31 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                         }}
                       >
                         {c.cols === 1 && (
-                          <div style={{ flex: 1, background: "#8ca89b", borderRadius: "1px" }} />
+                          <div style={{ flex: 1, background: "#8493b0", borderRadius: "1px" }} />
                         )}
                         {c.cols === 2 && (
                           <>
-                            <div style={{ flex: 1, background: "#8ca89b", borderRadius: "1px" }} />
-                            <div style={{ flex: 1, background: "#8ca89b", borderRadius: "1px" }} />
+                            <div style={{ flex: 1, background: "#8493b0", borderRadius: "1px" }} />
+                            <div style={{ flex: 1, background: "#8493b0", borderRadius: "1px" }} />
                           </>
                         )}
                         {c.cols === 3 && (
                           <>
-                            <div style={{ flex: 1, background: "#8ca89b", borderRadius: "1px" }} />
-                            <div style={{ flex: 1, background: "#8ca89b", borderRadius: "1px" }} />
-                            <div style={{ flex: 1, background: "#8ca89b", borderRadius: "1px" }} />
+                            <div style={{ flex: 1, background: "#8493b0", borderRadius: "1px" }} />
+                            <div style={{ flex: 1, background: "#8493b0", borderRadius: "1px" }} />
+                            <div style={{ flex: 1, background: "#8493b0", borderRadius: "1px" }} />
                           </>
                         )}
                         {c.cols === "left" && (
                           <>
-                            <div style={{ flex: 1, background: "#8ca89b", borderRadius: "1px" }} />
-                            <div style={{ flex: 2, background: "#8ca89b", borderRadius: "1px" }} />
+                            <div style={{ flex: 1, background: "#8493b0", borderRadius: "1px" }} />
+                            <div style={{ flex: 2, background: "#8493b0", borderRadius: "1px" }} />
                           </>
                         )}
                         {c.cols === "right" && (
                           <>
-                            <div style={{ flex: 2, background: "#8ca89b", borderRadius: "1px" }} />
-                            <div style={{ flex: 1, background: "#8ca89b", borderRadius: "1px" }} />
+                            <div style={{ flex: 2, background: "#8493b0", borderRadius: "1px" }} />
+                            <div style={{ flex: 1, background: "#8493b0", borderRadius: "1px" }} />
                           </>
                         )}
                       </div>
@@ -490,7 +490,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                     max="50"
                     value={columnGap}
                     onChange={(e) => setColumnGap(parseFloat(e.target.value) || 0)}
-                    style={{ padding: "6px 8px", border: "1px solid #bcc9c1", borderRadius: "4px" }}
+                    style={{ padding: "6px 8px", border: "1px solid #b8bfcd", borderRadius: "4px" }}
                   />
                 </label>
 
@@ -513,13 +513,13 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            background: "#f4f7f5",
-            border: "1px solid #d4ded8",
+            background: "#f3f5f8",
+            border: "1px solid #d1d7e1",
             borderRadius: "6px",
             padding: "12px",
           }}
         >
-          <div style={{ fontSize: "11px", fontWeight: 700, color: "#4c6356", textTransform: "uppercase", marginBottom: "10px", letterSpacing: "0.5px" }}>
+          <div style={{ fontSize: "11px", fontWeight: 700, color: "#45526a", textTransform: "uppercase", marginBottom: "10px", letterSpacing: "0.5px" }}>
             Live Preview (Demo)
           </div>
 
@@ -529,7 +529,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
               width: `${previewBox.boxW}px`,
               height: `${previewBox.boxH}px`,
               background: "white",
-              border: "1px solid #7d9689",
+              border: "1px solid #75849e",
               boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
               position: "relative",
               overflow: "hidden",
@@ -544,8 +544,8 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
                 bottom: `${previewBox.pBottom}%`,
                 left: `${previewBox.pLeft + previewBox.pGutter}%`,
                 right: `${previewBox.pRight}%`,
-                border: "1px dashed #487d69",
-                background: "#fdfefe",
+                border: "1px dashed #38568d",
+                background: "#fdfdfe",
                 display: "flex",
                 gap: `${columns === 1 ? 0 : 4}px`,
                 padding: "3px",
@@ -554,29 +554,29 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
               {/* Simulated text lines inside columns */}
               {columns === 1 && (
                 <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "3px" }}>
-                  <div style={{ height: "3px", background: "#396554", width: "92%" }} />
-                  <div style={{ height: "2px", background: "#adc4b8", width: "100%" }} />
-                  <div style={{ height: "2px", background: "#adc4b8", width: "95%" }} />
-                  <div style={{ height: "2px", background: "#adc4b8", width: "88%" }} />
-                  <div style={{ height: "2px", background: "#adc4b8", width: "100%" }} />
-                  <div style={{ height: "2px", background: "#adc4b8", width: "90%" }} />
-                  <div style={{ height: "2px", background: "#adc4b8", width: "70%" }} />
+                  <div style={{ height: "3px", background: "#2c4472", width: "92%" }} />
+                  <div style={{ height: "2px", background: "#a6b3cb", width: "100%" }} />
+                  <div style={{ height: "2px", background: "#a6b3cb", width: "95%" }} />
+                  <div style={{ height: "2px", background: "#a6b3cb", width: "88%" }} />
+                  <div style={{ height: "2px", background: "#a6b3cb", width: "100%" }} />
+                  <div style={{ height: "2px", background: "#a6b3cb", width: "90%" }} />
+                  <div style={{ height: "2px", background: "#a6b3cb", width: "70%" }} />
                 </div>
               )}
 
               {columns === 2 && (
                 <>
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <div style={{ height: "2px", background: "#396554", width: "90%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "100%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "95%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "80%" }} />
+                    <div style={{ height: "2px", background: "#2c4472", width: "90%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "100%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "95%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "80%" }} />
                   </div>
-                  {columnRule && <div style={{ width: "1px", background: "#82a192" }} />}
+                  {columnRule && <div style={{ width: "1px", background: "#798aaa" }} />}
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <div style={{ height: "2px", background: "#adc4b8", width: "100%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "92%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "85%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "100%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "92%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "85%" }} />
                   </div>
                 </>
               )}
@@ -584,18 +584,18 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
               {columns === 3 && (
                 <>
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <div style={{ height: "2px", background: "#396554", width: "90%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "95%" }} />
+                    <div style={{ height: "2px", background: "#2c4472", width: "90%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "95%" }} />
                   </div>
-                  {columnRule && <div style={{ width: "1px", background: "#82a192" }} />}
+                  {columnRule && <div style={{ width: "1px", background: "#798aaa" }} />}
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <div style={{ height: "2px", background: "#adc4b8", width: "100%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "85%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "100%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "85%" }} />
                   </div>
-                  {columnRule && <div style={{ width: "1px", background: "#82a192" }} />}
+                  {columnRule && <div style={{ width: "1px", background: "#798aaa" }} />}
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <div style={{ height: "2px", background: "#adc4b8", width: "95%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "80%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "95%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "80%" }} />
                   </div>
                 </>
               )}
@@ -603,14 +603,14 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
               {columns === "left" && (
                 <>
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <div style={{ height: "2px", background: "#396554", width: "90%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "80%" }} />
+                    <div style={{ height: "2px", background: "#2c4472", width: "90%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "80%" }} />
                   </div>
-                  {columnRule && <div style={{ width: "1px", background: "#82a192" }} />}
+                  {columnRule && <div style={{ width: "1px", background: "#798aaa" }} />}
                   <div style={{ flex: 2, display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <div style={{ height: "2px", background: "#adc4b8", width: "100%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "95%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "88%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "100%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "95%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "88%" }} />
                   </div>
                 </>
               )}
@@ -618,43 +618,43 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
               {columns === "right" && (
                 <>
                   <div style={{ flex: 2, display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <div style={{ height: "2px", background: "#396554", width: "95%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "100%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "90%" }} />
+                    <div style={{ height: "2px", background: "#2c4472", width: "95%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "100%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "90%" }} />
                   </div>
-                  {columnRule && <div style={{ width: "1px", background: "#82a192" }} />}
+                  {columnRule && <div style={{ width: "1px", background: "#798aaa" }} />}
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <div style={{ height: "2px", background: "#adc4b8", width: "85%" }} />
-                    <div style={{ height: "2px", background: "#adc4b8", width: "80%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "85%" }} />
+                    <div style={{ height: "2px", background: "#a6b3cb", width: "80%" }} />
                   </div>
                 </>
               )}
             </div>
           </div>
 
-          <div style={{ fontSize: "11px", color: "#546e61", marginTop: "10px", textAlign: "center" }}>
+          <div style={{ fontSize: "11px", color: "#4c5b76", marginTop: "10px", textAlign: "center" }}>
             <strong>{paperName}</strong> ({width} × {height} mm)
             <br />
             {orientation === "portrait" ? "Portrait" : "Landscape"} · {columns} Col
           </div>
 
-          <div style={{ marginTop: "auto", fontSize: "11px", color: "#6e8277", width: "100%", textAlign: "center", paddingTop: "8px" }}>
+          <div style={{ marginTop: "auto", fontSize: "11px", color: "#687388", width: "100%", textAlign: "center", paddingTop: "8px" }}>
             Apply to: <strong>Whole document</strong>
           </div>
         </div>
       </div>
 
       {/* Footer Actions */}
-      <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px", marginTop: "16px", borderTop: "1px solid #d4ded7", paddingTop: "12px" }}>
+      <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px", marginTop: "16px", borderTop: "1px solid #d1d7e1", paddingTop: "12px" }}>
         <button
           type="button"
           onClick={close}
           style={{
             padding: "8px 18px",
-            border: "1px solid #bbc8c0",
+            border: "1px solid #b7becc",
             background: "white",
             borderRadius: "4px",
-            color: "#283e33",
+            color: "#212e45",
             cursor: "pointer",
           }}
         >
@@ -665,7 +665,7 @@ export function PageSetup({ doc, update, close }: PageSetupProps) {
           onClick={handleSave}
           style={{
             padding: "8px 22px",
-            background: "#246c53",
+            background: "#1a53be",
             color: "white",
             fontWeight: 600,
             borderRadius: "4px",
