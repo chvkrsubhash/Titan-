@@ -1,5 +1,9 @@
 import { test, expect } from "@playwright/test";
 test.use({ channel: "msedge" });
+// Somebody who used Titan before: the editor opens, not the intro page
+test.beforeEach(({ page }) =>
+  page.addInitScript(() => localStorage.setItem("titan.visitor", "guest")),
+);
 test("design persists and a mail merge previews and produces personalized letters", async ({
   page,
 }) => {

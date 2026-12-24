@@ -1,5 +1,9 @@
 import { test, expect } from "@playwright/test";
 test.use({ channel: "msedge" });
+// Somebody who used Titan before: the editor opens, not the intro page
+test.beforeEach(({ page }) =>
+  page.addInitScript(() => localStorage.setItem("titan.visitor", "guest")),
+);
 test("edit, format, undo, reload, and insert a table", async ({ page }) => {
   await page.goto(process.env.TEST_URL || "http://127.0.0.1:5173");
   const editor = page.getByRole("textbox", { name: "Document content" });

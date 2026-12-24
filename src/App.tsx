@@ -6,7 +6,6 @@ import {
   useRef,
   useEffect,
   useCallback,
-  Component,
   type ReactNode,
 } from "react";
 import { EditorContent, useEditor, type Editor } from "@tiptap/react";
@@ -42,6 +41,7 @@ import { WritingHabits } from "./WritingHabits";
 import { TemplateHub } from "./TemplateHub";
 import { WikiLinks } from "./WikiLinks";
 import { Logo, Rail, type RailItem } from "./Brand";
+import { remember } from "./Start";
 import "./style.css";
 import "./theme.css";
 
@@ -97,27 +97,6 @@ export function Modal({
     </Dialog.Root>
   );
 }
-export class Boundary extends Component<
-  { children: ReactNode },
-  { error: boolean }
-> {
-  state = { error: false };
-  static getDerivedStateFromError() {
-    return { error: true };
-  }
-  render() {
-    return this.state.error ? (
-      <main>
-        <h1>Workspace could not open</h1>
-        <p>Your saved documents are still in storage.</p>
-        <button onClick={() => location.reload()}>Reload workspace</button>
-      </main>
-    ) : (
-      this.props.children
-    );
-  }
-}
-
 const sections: RailItem[] = [
   { id: "File", label: "File", icon: I.FileText },
   { id: "Home", label: "Write", icon: I.PenLine },
@@ -147,7 +126,8 @@ function excerpt(doc: Doc, limit = 220) {
   return text.trim().slice(0, limit);
 }
 
-export default function App() {
+/** `known`: the email if the intro page signed somebody in, "" for a guest. Without it the server is asked. */
+export default function App({ known }: { known?: string }) {
   const [account, setAccount] = useState(""),
     [docs, setDocs] = useState<Doc[]>([]),
     [opened, open] = useState<Doc | null>(null),
@@ -191,13 +171,18 @@ export default function App() {
   }, []);
   useEffect(() => {
     (async () => {
-      let email = "";
-      try {
-        email = (await api("/me")).email;
-      } catch {}
+      let email = known ?? "";
+      if (known === undefined)
+        try {
+          email = (await api("/me")).email;
+        } catch {}
       await boot(email, true);
     })().catch((e) => err(e.message));
-  }, [boot]);
+  }, [boot, known]);
+  // Next time Titan knows whether to wait for the server
+  useEffect(() => {
+    if (account) remember("account");
+  }, [account]);
   const pick = async (d: Doc) => {
     try {
       open(await fullDoc(d, account));
@@ -520,6 +505,7 @@ export default function App() {
                 onClick={async () => {
                   try {
                     await api("/session", "DELETE");
+                    remember("guest");
                     await boot("");
                     setAuth(false);
                   } catch (e) {
