@@ -1,18 +1,25 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, FileDown, Mails, MessageSquareText, Quote, ScrollText, Users } from "lucide-react";
+import { ArrowRight, FileDown, LayoutTemplate, Mails, MessageSquareText, Quote, ScrollText, Users } from "lucide-react";
 import { Planet } from "./Planet";
 import { api, templates } from "./store";
 import "./intro.css";
 
 const COMPANY = "https://akashavyomlabs.vercel.app";
 const PARTS = [
-  [ScrollText, "Write on real pages", "See the page as it will print, with margins, headers, footers, tables, pictures and equations."],
-  [FileDown, "Open and save Word files", "Bring in a .docx and go on writing. Save your document as Word, PDF, web page or text."],
-  [Users, "Write together", "Share a document with a teammate and see each other type. You choose who can only read, comment or edit."],
-  [MessageSquareText, "Review and go back", "Comment on a sentence, suggest changes, compare two versions and bring an older one back."],
-  [Quote, "Contents and sources", "Make a table of contents, cross-references, endnotes and citations for reports and studies."],
-  [Mails, "One letter, many people", "Load names from a CSV file and Titan writes a letter for each person."],
+  [ScrollText, "Write on real pages", "See the page as it will print, with margins, headers, footers, tables, pictures and equations.", "#2563eb"],
+  [FileDown, "Open and save Word files", "Bring in a .docx and go on writing. Save your document as Word, PDF, web page or text.", "#0d8f82"],
+  [Users, "Write together", "Share a document with a teammate and see each other type. You choose who can only read, comment or edit.", "#d97316"],
+  [MessageSquareText, "Review and go back", "Comment on a sentence, suggest changes, compare two versions and bring an older one back.", "#65a30d"],
+  [Quote, "Contents and sources", "Make a table of contents, cross-references, endnotes and citations for reports and studies.", "#8b4fe0"],
+  [Mails, "One letter, many people", "Load names from a CSV file and Titan writes a letter for each person.", "#4a63c9"],
 ] as const;
+
+const FOOT: [string, [string, string][]][] = [
+  ["Titan", [["Sign in", "#sign-in"], ["Create account", "#create-account"]]],
+  ["Company", [["About Us", "/about/"], ["Newsroom", "/newsroom/"], ["Contact", "/contact/"]]],
+  ["Products", [["Products", "/products/"], ["Workspace", "/workspace/"], ["Product Updates", "/updates/"]]],
+  ["Legal & Trust", [["Privacy Policy", "/privacy/"], ["Terms and Conditions", "/terms/"], ["Security Centre", "/security/"]]],
+];
 
 type Step = "home" | "in" | "up";
 const stepNow = (): Step =>
@@ -29,7 +36,10 @@ export function Intro({
     [busy, setBusy] = useState(false),
     [slow, setSlow] = useState(false),
     [error, setError] = useState("");
-  const parts = useRef<HTMLElement>(null);
+  const parts = useRef<HTMLElement>(null),
+    layouts = useRef<HTMLElement>(null);
+  const show = (to: typeof parts) =>
+    to.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   useEffect(() => {
     const move = () => {
       setStep(stepNow());
@@ -71,9 +81,17 @@ export function Intro({
         <header>
           <div className="intro-wide">
             <a href="/" className="intro-brand">
-              <img src="/titan.svg" alt="" width={32} height={32} />
+              <img src="/titan.svg" alt="" width={38} height={38} />
               Titan
             </a>
+            {step === "home" && (
+              <nav aria-label="On this page" className="intro-menu">
+                <button onClick={() => show(parts)}>Features</button>
+                <button onClick={() => show(layouts)}>Layouts</button>
+                <a href={COMPANY + "/workspace/"}>Workspace</a>
+                <a href={COMPANY + "/"}>AkashaVyom Labs</a>
+              </nav>
+            )}
             <nav aria-label="Account">
               <a href="#sign-in" className={"intro-btn quiet" + (step === "in" ? " spare" : "")}>Sign in</a>
               <a href="#create-account" className={"intro-btn blue" + (step === "up" ? " spare" : "")}>Create account</a>
@@ -83,19 +101,17 @@ export function Intro({
         {step === "home" && (
           <section className="intro-wide intro-hero">
             <div>
-              <h1>Write documents, <em>alone or together</em></h1>
+              <h1><span>Write documents, </span><em>alone or together</em></h1>
               <p>Reports, letters and assignments on real pages, right in your browser. Opens and saves Word files.</p>
               <div className="intro-row">
                 <button className="intro-btn blue big" disabled={busy} onClick={() => start("Blank document")}>
                   Start writing <ArrowRight size={17} />
                 </button>
                 <a className="intro-btn line big" href="#create-account">Create account</a>
+                <button className="intro-link" onClick={() => show(parts)}>See features →</button>
               </div>
               <p className="intro-hint">Writing needs no account. Your document stays in this browser.</p>
               {error && <p role="alert" className="intro-error">{error}</p>}
-              <button className="intro-link" onClick={() => parts.current?.scrollIntoView({ behavior: "smooth" })}>
-                See what it does
-              </button>
             </div>
             <Planet />
           </section>
@@ -104,35 +120,68 @@ export function Intro({
 
       <main>
         {step === "home" ? (
-          <div className="intro-wide intro-body">
-            <section ref={parts}>
+          <>
+            <section ref={parts} className="intro-wide intro-band">
               <h2>What you can do with Titan</h2>
               <div className="intro-parts">
-                {PARTS.map(([Icon, name, text]) => (
+                {PARTS.map(([Icon, name, text, color]) => (
                   <div key={name}>
-                    <i><Icon size={19} /></i>
+                    <Icon size={30} style={{ color }} aria-hidden="true" />
                     <h3>{name}</h3>
                     <p>{text}</p>
                   </div>
                 ))}
               </div>
             </section>
-            <section className="intro-split">
-              <div>
-                <h2>The page comes first</h2>
-                <p>Your document stays in the middle. The tools wait at the side until you need them.</p>
+            <div className="intro-line">
+              <div className="intro-wide intro-band">
+                <h2>See how it works</h2>
+                <section className="intro-split">
+                  <div>
+                    <h3>The page comes first</h3>
+                    <p>Your document stays in the middle. The tools wait at the side until you need them.</p>
+                    <button className="intro-link" disabled={busy} onClick={() => start("Blank document")}>Start writing →</button>
+                  </div>
+                  <img src="/editor.webp" width={1280} height={800} loading="lazy" alt="A project proposal open in Titan, with the tools on the left and the headings on the right" />
+                </section>
+                <section className="intro-split turned" ref={layouts}>
+                  <div>
+                    <h3>Start with a ready layout</h3>
+                    <p>Pick one and it opens in Titan, ready for you to fill in.</p>
+                  </div>
+                  <div className="intro-panel">
+                    <LayoutTemplate size={36} aria-hidden="true" />
+                    <div>
+                      {Object.keys(templates).filter((t) => t !== "Blank document").map((t) => (
+                        <button key={t} disabled={busy} onClick={() => start(t)}>{t}</button>
+                      ))}
+                    </div>
+                  </div>
+                </section>
               </div>
-              <img src="/editor.webp" width={1280} height={800} loading="lazy" alt="A project proposal open in Titan, with the tools on the left and the headings on the right" />
+            </div>
+            <div className="intro-line intro-grey">
+              <section className="intro-wide intro-band">
+                <h2>Use it your way</h2>
+                <div className="intro-parts intro-pair">
+                  <div>
+                    <h3>Without an account</h3>
+                    <p>Start writing at once. Your document stays in this browser.</p>
+                    <button className="intro-link" disabled={busy} onClick={() => start("Blank document")}>Write without an account →</button>
+                  </div>
+                  <div>
+                    <h3>With an account</h3>
+                    <p>Open your documents on any device and share them.</p>
+                    <a className="intro-link" href="#create-account">Create your account →</a>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <section className="intro-wide intro-band intro-ask">
+              <h2>Questions about Titan</h2>
+              <a className="intro-link" href={COMPANY + "/contact/"}>Contact AkashaVyom Labs →</a>
             </section>
-            <section>
-              <h2>Start with a ready layout</h2>
-              <div className="intro-layouts">
-                {Object.keys(templates).filter((t) => t !== "Blank document").map((t) => (
-                  <button key={t} disabled={busy} onClick={() => start(t)}>{t}</button>
-                ))}
-              </div>
-            </section>
-          </div>
+          </>
         ) : (
           <div className="intro-center">
             <div className="intro-card">
@@ -171,12 +220,15 @@ export function Intro({
 
       <div className="intro-foot" role="contentinfo">
         <div className="intro-wide">
-          <span>Titan is made by <a href={COMPANY + "/"}>AkashaVyom Labs</a></span>
-          <nav aria-label="Company">
-            <a href={COMPANY + "/privacy/"}>Privacy</a>
-            <a href={COMPANY + "/terms/"}>Terms</a>
-            <a href={COMPANY + "/contact/"}>Contact</a>
-          </nav>
+          <div className="intro-cols">
+            {FOOT.map(([title, links]) => (
+              <nav key={title} aria-label={title}>
+                <strong>{title}</strong>
+                {links.map(([name, to]) => <a key={name} href={to.startsWith("#") ? to : COMPANY + to}>{name}</a>)}
+              </nav>
+            ))}
+          </div>
+          <p>Titan is made by <a href={COMPANY + "/"}>AkashaVyom Labs</a></p>
         </div>
       </div>
     </div>

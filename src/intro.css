@@ -1,92 +1,133 @@
-/* The intro page, in the look of akashavyomlabs.vercel.app: navy on top, light below.
+/* The intro page, in the design of akashavyomlabs.vercel.app: navy top, white page, thin lines, navy footer.
    Every rule starts with .intro, so nothing here can reach the editor. */
-.intro { min-height: 100dvh; display: flex; flex-direction: column; background: #f6f9fe; color: #2c3a52; font: 16px/1.6 "Inter Variable", system-ui, sans-serif; }
-.intro .intro-wide { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-.intro :is(h1, h2, h3) { font-family: "Space Grotesk Variable", "Inter Variable", sans-serif; font-weight: 500; letter-spacing: -0.03em; color: #06122e; line-height: 1.15; }
-.intro h2 { font-size: clamp(27px, 3.2vw, 36px); }
-.intro a:focus-visible, .intro button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
-
-.intro .intro-navy { background: #050a18; color: #c3cee0; }
-.intro .intro-stars { background: radial-gradient(ellipse 70% 90% at 15% 100%, #0a1f4d 0%, #050a18 70%); }
-.intro header { border-bottom: 1px solid #1b2947; }
-.intro header > div { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.intro header nav { display: flex; gap: 6px; }
-.intro .intro-brand { display: inline-flex; align-items: center; gap: 10px; font: 600 20px/1 "Space Grotesk Variable", sans-serif; letter-spacing: -0.03em; color: #fff; }
-
-.intro .intro-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 10px; font-size: 14.5px; font-weight: 600; white-space: nowrap; color: #fff; }
-.intro .intro-btn.big { min-height: 48px; padding: 0 24px; font-size: 15.5px; }
-.intro .intro-btn.blue, .intro .intro-btn.blue:hover:not(:disabled) { background: #2563eb; }
-.intro .intro-btn.blue:hover:not(:disabled) { background: #1d4fd0; }
-.intro .intro-btn.line { background: #0b1530; border-color: #33466b; }
-.intro .intro-btn.line:hover, .intro .intro-btn.quiet:hover { background: #101d3d; }
+.intro { min-height: 100dvh; display: flex; flex-direction: column; background: #fff; color: #475569; font: 16px/1.65 "Inter Variable", system-ui, sans-serif; }
+.intro .intro-wide { width: 100%; max-width: 1272px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.intro :is(h1, h2, h3) { font-family: "Space Grotesk Variable", "Inter Variable", sans-serif; font-weight: 600; letter-spacing: -0.045em; color: #071330; line-height: 1.15; }
+.intro h2 { font-size: clamp(32px, 3.5vw, 50px); }
+.intro a:focus-visible, .intro button:focus-visible { outline: 2px solid #38a0f8; outline-offset: 3px; }
 .intro button:disabled { opacity: 0.6; }
 
-.intro .intro-hero { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 28px; padding-top: 64px; padding-bottom: 76px; }
-.intro .intro-hero h1 { font-size: clamp(38px, 5.2vw, 64px); line-height: 1.05; color: #fff; }
-.intro .intro-hero em { font-style: normal; color: #8db8ff; }
-.intro .intro-hero h1 + p { margin-top: 22px; max-width: 30em; font-size: 17px; }
-.intro .intro-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.intro .intro-hint { margin-top: 12px; font-size: 14px; color: #a9b5c9; }
-.intro .intro-link, .intro .intro-link:hover:not(:disabled) { margin-top: 22px; padding: 0; background: none; font-size: 14.5px; font-weight: 500; color: #8db8ff; }
-.intro .intro-link:hover:not(:disabled) { text-decoration: underline; }
+.intro .intro-navy { background: #040a18; color: #b6c2d9; }
+.intro .intro-stars { background: radial-gradient(ellipse 75% 95% at 22% 105%, #07183f 0%, #040a18 72%); overflow: hidden; }
+.intro header { border-bottom: 1px solid #1d2538; }
+.intro header > div { min-height: 79px; display: flex; align-items: center; gap: 8px 36px; }
+.intro header nav { display: flex; align-items: center; gap: 8px; }
+.intro header nav:last-child { margin-left: auto; }
+.intro .intro-menu > * { padding: 8px 10px; background: none; border-radius: 6px; font-size: 15px; font-weight: 500; color: #fff; }
+.intro .intro-menu > *:hover, .intro .intro-menu > button:hover:not(:disabled) { background: none; color: #8ab6ff; }
+.intro .intro-brand { display: inline-flex; align-items: center; gap: 10px; font: 600 23px/1 "Space Grotesk Variable", sans-serif; letter-spacing: -0.04em; color: #fff; }
 
-.intro .planet { position: relative; justify-self: end; width: 100%; max-width: 640px; aspect-ratio: 3 / 2; }
+.intro .intro-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 45px; padding: 0 17px; border: 1px solid transparent; border-radius: 8px; font-size: 15px; font-weight: 600; white-space: nowrap; color: #fff; }
+.intro .intro-btn.big { min-height: 52px; padding: 0 20px; }
+.intro .intro-btn.blue, .intro .intro-btn.blue:hover:not(:disabled) { background: #195bed; }
+.intro .intro-btn.blue:hover:not(:disabled) { background: #124bcb; }
+.intro .intro-btn.line { background: #0d1a34; border-color: #4a566e; }
+.intro .intro-btn.line:hover, .intro .intro-btn.quiet:hover { background: #15264a; }
+.intro .intro-link, .intro .intro-link:hover:not(:disabled) { display: inline-block; padding: 0; background: none; font-size: 16px; font-weight: 400; color: #195bed; text-align: left; }
+.intro .intro-link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 4px; }
+
+.intro .intro-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: 16px; min-height: 626px; padding-top: 12px; padding-bottom: 12px; }
+.intro .intro-hero > div { position: relative; z-index: 1; }
+.intro .intro-hero h1 { font-size: clamp(44px, 5.35vw, 77px); line-height: 1.04; letter-spacing: -0.05em; color: #fff; }
+.intro .intro-hero em { display: block; font-style: normal; color: #8ab6ff; }
+.intro .intro-hero h1 + p { margin-top: 30px; max-width: 27em; font-size: 19.5px; }
+.intro .intro-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; margin-top: 32px; }
+.intro .intro-row .intro-link { color: #fff; }
+.intro .intro-hint { margin-top: 16px; font-size: 14.5px; color: #93a1bb; }
+
+.intro .intro-hero > .planet { position: relative; z-index: 0; justify-self: end; width: 100%; max-width: 780px; aspect-ratio: 5 / 4; }
 .intro .planet > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.intro .planet > img { position: absolute; left: 51.4%; top: 50.6%; height: 21%; transform: translate(-50%, -50%); }
-.intro .planet > span { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 6px; font-size: 13px; line-height: 1.3; white-space: nowrap; color: #e2e8f0; }
-.intro .planet > span i { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #33466b; border-radius: 50%; background: rgb(11 21 48 / 92%); }
+.intro .planet > img { position: absolute; left: 48.4%; top: 49.7%; height: 17%; transform: translate(-50%, -50%); }
+.intro .planet > span { position: absolute; width: 0; height: 0; }
+.intro .planet > span i { position: absolute; left: -24px; top: -24px; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #3a4a69; border-radius: 50%; background: rgb(12 24 50 / 92%); }
+.intro .planet > span b { position: absolute; top: 30px; transform: translateX(-50%); font-size: 13.5px; font-weight: 400; line-height: 1.2; white-space: nowrap; color: #e6ecf7; }
 .intro .planet-dot { animation: intro-glow 5s ease-in-out infinite; }
-@keyframes intro-glow { 50% { opacity: 0.45; } }
+@keyframes intro-glow { 50% { opacity: 0.5; } }
 
 .intro main { flex: 1; }
-.intro .intro-body { display: grid; gap: 92px; padding-top: 80px; padding-bottom: 88px; }
-.intro .intro-parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 38px 44px; margin-top: 34px; }
-.intro .intro-parts i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #e6eefd; color: #1d56d8; }
-.intro .intro-parts h3 { margin: 14px 0 6px; font-size: 18.5px; font-weight: 600; }
-.intro .intro-parts p, .intro .intro-split p { color: #4a5a74; }
-.intro .intro-split { display: grid; grid-template-columns: 1fr 1.5fr; align-items: center; gap: 52px; }
-.intro .intro-split p { margin-top: 12px; }
-.intro .intro-split img { width: 100%; height: auto; border: 1px solid #dde5f0; border-radius: 16px; }
-.intro .intro-layouts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.intro .intro-layouts button { min-height: 42px; padding: 0 17px; border: 1px solid #c6d2e4; border-radius: 99px; background: #fff; color: #06122e; font-weight: 500; font-size: 15px; }
-.intro .intro-layouts button:hover:not(:disabled) { background: #e6eefd; border-color: #2563eb; }
+.intro .intro-band { padding-top: 82px; padding-bottom: 88px; scroll-margin-top: 0; }
+.intro .intro-line { border-top: 1px solid #dfe5ee; }
+.intro .intro-grey { background: #f5f7fb; border-bottom: 1px solid #dfe5ee; }
+.intro .intro-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 34px; }
+.intro .intro-parts.intro-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.intro .intro-parts > div { padding: 25px 0 52px; border-top: 1px solid #dfe5ee; }
+.intro .intro-grey .intro-parts > div { border-color: #d3dbe7; padding-bottom: 0; }
+.intro .intro-parts h3 { margin: 15px 0 12px; font-size: 25px; }
+.intro .intro-parts svg + h3 { margin-top: 13px; }
+.intro .intro-parts .intro-link { margin-top: 18px; }
+.intro .intro-parts > div:nth-last-child(-n + 3) { padding-bottom: 0; }
 
-.intro .intro-center { display: grid; place-items: center; padding: 52px 16px; }
-.intro .intro-card { width: 100%; max-width: 420px; padding: 32px; border: 1px solid #dde5f0; border-radius: 16px; background: #fff; }
-.intro .intro-card h1 { font-size: 27px; font-weight: 600; }
-.intro .intro-card h1 + p { margin-top: 6px; color: #4a5a74; }
-.intro form { display: grid; gap: 16px; margin-top: 22px; }
-.intro label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: #06122e; }
-.intro input { height: 42px; padding: 0 12px; border: 1px solid #b9c6da; border-radius: 10px; background: #fff; color: #06122e; font-size: 16px; font-weight: 400; }
-.intro input:focus { outline: 2px solid #2563eb; outline-offset: -1px; border-color: #2563eb; }
-.intro small { font-size: 12.5px; font-weight: 400; color: #4a5a74; }
-.intro .intro-error { padding: 8px 12px; border-radius: 8px; background: #fdeaea; color: #c42b2b; font-size: 14px; }
-.intro .intro-hero .intro-error { margin-top: 14px; }
-.intro .intro-card .intro-hint { margin: 0; text-align: center; color: #4a5a74; }
-.intro .intro-other { margin-top: 20px; text-align: center; font-size: 14.5px; }
-.intro .intro-other a, .intro .intro-foot a { color: #1d56d8; }
-.intro .intro-other a { font-weight: 600; }
-.intro .intro-other a:hover, .intro .intro-foot a:hover { text-decoration: underline; }
+.intro .intro-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 72px; padding: 58px 0; border-top: 1px solid #dfe5ee; }
+.intro h2 + .intro-split { margin-top: 38px; }
+.intro .intro-split:last-child { padding-bottom: 0; }
+.intro .intro-split.turned { grid-template-columns: 1fr 1fr; }
+.intro .intro-split.turned > :first-child { order: 2; }
+.intro .intro-split h3 { font-size: clamp(28px, 3vw, 42px); }
+.intro .intro-split p { margin-top: 16px; }
+.intro .intro-split .intro-link { margin-top: 24px; }
+.intro .intro-split img { width: 100%; height: auto; border: 1px solid #dfe5ee; }
+.intro .intro-panel { padding: 32px; border-left: 3px solid #195bed; background: #f1f6ff; color: #195bed; }
+.intro .intro-panel > div { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; margin-top: 16px; }
+.intro .intro-panel button, .intro .intro-panel button:hover:not(:disabled) { min-height: 40px; padding: 0; background: none; text-align: left; font-size: 16px; font-weight: 400; color: #071330; }
+.intro .intro-panel button:hover:not(:disabled) { color: #195bed; text-decoration: underline; text-underline-offset: 4px; }
+.intro .intro-ask .intro-link { margin-top: 22px; }
 
-.intro .intro-foot { border-top: 1px solid #dde5f0; font-size: 14px; color: #4a5a74; }
-.intro .intro-foot > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-top: 22px; padding-bottom: 22px; }
-.intro .intro-foot nav { display: flex; gap: 20px; }
+.intro .intro-center { display: grid; place-items: center; padding: 64px 16px 88px; }
+.intro .intro-card { width: 100%; max-width: 440px; }
+.intro .intro-card h1 { font-size: 40px; }
+.intro .intro-card h1 + p { margin-top: 10px; }
+.intro form { display: grid; gap: 18px; margin-top: 28px; padding-top: 28px; border-top: 1px solid #dfe5ee; }
+.intro label { display: grid; gap: 7px; font-size: 14.5px; font-weight: 600; color: #071330; }
+.intro input { height: 48px; padding: 0 14px; border: 1px solid #8593a9; border-radius: 8px; background: #fff; color: #071330; font-size: 16px; font-weight: 400; }
+.intro input:focus { outline: 2px solid #195bed; outline-offset: -1px; border-color: #195bed; }
+.intro small { font-size: 13px; font-weight: 400; color: #475569; }
+.intro .intro-error { padding: 10px 14px; border-left: 3px solid #c42b2b; background: #fdeeee; color: #a82020; font-size: 14.5px; }
+.intro .intro-hero .intro-error { margin-top: 16px; }
+.intro .intro-card .intro-hint { margin: 0; color: #475569; }
+.intro .intro-other { margin-top: 24px; font-size: 15px; }
+.intro .intro-other a { font-weight: 600; color: #195bed; }
+.intro .intro-other a:hover { text-decoration: underline; }
 
+.intro .intro-foot { background: #040a18; color: #b6c2d9; font-size: 14.5px; }
+.intro .intro-foot > div { padding-top: 64px; padding-bottom: 56px; }
+.intro .intro-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 24px; }
+.intro .intro-cols nav { display: grid; align-content: start; justify-items: start; gap: 12px; }
+.intro .intro-cols strong { font-size: 16px; font-weight: 600; color: #fff; }
+.intro .intro-foot a { color: #93a1bb; }
+.intro .intro-foot a:hover { color: #fff; }
+.intro .intro-foot p { margin-top: 56px; }
+.intro .intro-foot p a { color: #fff; }
+
+@media (min-width: 981px) { .intro .intro-hero > .planet { width: 120%; margin-right: -7%; } }
+@media (max-width: 1080px) { .intro .intro-hero h1 { font-size: clamp(44px, 5.6vw, 58px); } }
 @media (max-width: 980px) {
-  .intro .intro-hero { grid-template-columns: minmax(0, 1fr); padding-top: 46px; padding-bottom: 52px; }
-  .intro .planet { justify-self: center; }
-  .intro .intro-split { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .intro .intro-parts { grid-template-columns: repeat(2, 1fr); }
+  .intro .intro-menu { display: none; }
+  .intro .intro-hero { grid-template-columns: minmax(0, 1fr); padding-top: 60px; padding-bottom: 48px; }
+  .intro .intro-hero h1 { font-size: clamp(42px, 9vw, 72px); }
+  .intro .intro-hero > .planet { justify-self: center; max-width: 640px; margin-top: 20px; }
+  .intro .intro-split, .intro .intro-split.turned { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 44px 0; }
+  .intro .intro-split.turned > :first-child { order: 0; }
+  .intro .intro-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .intro .intro-parts > div:nth-last-child(3) { padding-bottom: 52px; }
 }
 @media (max-width: 620px) {
-  .intro .intro-wide { padding-left: 16px; padding-right: 16px; }
-  .intro .intro-btn { padding: 0 12px; }
-  .intro .intro-btn.big { padding: 0 20px; }
+  .intro .intro-wide { padding-left: 20px; padding-right: 20px; }
+  .intro header > div { min-height: 64px; }
+  .intro .intro-brand { font-size: 21px; }
+  .intro header .intro-btn { min-height: 42px; padding: 0 12px; font-size: 14.5px; }
   .intro .spare { display: none; }
-  .intro .intro-parts { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .intro .intro-body { gap: 60px; padding-top: 52px; padding-bottom: 60px; }
-  .intro .planet > span { font-size: 12px; }
-  .intro .planet > span i { width: 40px; height: 40px; }
-  .intro .intro-card { padding: 24px 20px; }
+  .intro .intro-hero { padding-top: 44px; }
+  .intro .intro-hero h1 + p { margin-top: 22px; font-size: 17.5px; }
+  .intro .intro-band { padding-top: 56px; padding-bottom: 60px; }
+  .intro .intro-parts, .intro .intro-parts.intro-pair { grid-template-columns: minmax(0, 1fr); }
+  .intro .intro-parts > div:nth-child(n) { padding-bottom: 34px; }
+  .intro .intro-parts > div:last-child { padding-bottom: 0; }
+  .intro .planet > span i { left: -20px; top: -20px; width: 40px; height: 40px; }
+  .intro .planet > span { margin-top: -10px; }
+  .intro .planet > span b { top: 23px; font-size: 12px; }
+  .intro .intro-panel { padding: 24px 20px; }
+  .intro .intro-cols { grid-template-columns: 1fr 1fr; }
+  .intro .intro-foot > div { padding-top: 48px; padding-bottom: 40px; }
+  .intro .intro-foot p { margin-top: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .intro .planet-dot { animation: none; } }
